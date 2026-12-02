@@ -1,0 +1,1857 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TolimaSoft SST | Portal Interactivo TI (Actividades 1 a 4)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ==========================================================================
+           ESTILOS PERSONALIZADOS INSPIRADOS EN MERCADO LIBRE (TONOS PASTELES)
+           ========================================================================== */
+        :root {
+            --ml-yellow-pastel: #FEF08A;
+            --ml-yellow-accent: #FDE047;
+            --ml-blue-pastel: #DBEAFE;
+            --ml-blue-action: #2563EB;
+            --ml-blue-hover: #1D4ED8;
+            --ml-mint-pastel: #D1FAE5;
+            --ml-mint-text: #059669;
+            --ml-bg-pearl: #F5F5F5;
+            --ml-text-dark: #1E293B;
+            --ml-text-muted: #64748B;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--ml-bg-pearl);
+            color: var(--ml-text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Header estilo Mercado Libre Pastel */
+        .ml-header {
+            background: linear-gradient(180deg, #FEF08A 0%, #FEF9C3 100%);
+            border-bottom: 1px solid rgba(202, 138, 4, 0.15);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .ml-search-box {
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+            transition: box-shadow 0.2s ease;
+        }
+
+        .ml-search-box:focus-within {
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.18);
+        }
+
+        /* Carrusel Panorámico Estilo Mercado Libre */
+        .ml-hero-carousel {
+            position: relative;
+            overflow: hidden;
+            background-color: #E2E8F0;
+        }
+
+        .ml-hero-fade-bottom {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 95px;
+            background: linear-gradient(to bottom, rgba(245, 245, 245, 0) 0%, #F5F5F5 100%);
+            pointer-events: none;
+            z-index: 15;
+        }
+
+        .ml-carousel-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-55%);
+            width: 48px;
+            height: 64px;
+            background: rgba(255, 255, 255, 0.94);
+            color: var(--ml-blue-action);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 25;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(226, 232, 240, 0.9);
+        }
+
+        .ml-carousel-arrow:hover {
+            background: #FFFFFF;
+            box-shadow: 0 6px 18px rgba(37, 99, 235, 0.22);
+            transform: translateY(-55%) scale(1.04);
+        }
+
+        /* Tarjetas E-commerce Limpias */
+        .ml-card {
+            background: #FFFFFF;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        .ml-card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -6px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Ocultar scrollbar en barra de navegación horizontal móvil */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Animación de entrada de modal */
+        @keyframes modalPop {
+            from { opacity: 0; transform: scale(0.95) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-modal {
+            animation: modalPop 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+    </style>
+</head>
+<body id="top" class="min-h-screen flex flex-col">
+
+    <!-- ==========================================================================
+         1. HEADER SUPERIOR ESTILO MERCADO LIBRE (AMARILLO PASTEL SUAVE)
+         ========================================================================== -->
+    <header class="ml-header sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 pt-2.5 pb-2">
+            <!-- Fila Superior: Logo + Buscador Central + Insignia ADSO -->
+            <div class="flex flex-wrap md:flex-nowrap items-center justify-between gap-3">
+                <!-- Logo Comercial Estilo Mercado Libre -->
+                <a href="#top" id="brandHomeBtn" class="flex items-center gap-2.5 group shrink-0">
+                    <div class="w-10 h-10 rounded-full bg-blue-600 text-yellow-200 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                    </div>
+                    <div class="leading-tight">
+                        <span class="block font-extrabold text-slate-900 text-lg tracking-tight">TolimaSoft <span class="text-blue-700">SST</span></span>
+                        <span class="block text-[11px] font-semibold text-slate-700">Soluciones TI S.A.S.</span>
+                    </div>
+                </a>
+
+                <!-- Barra de Búsqueda Central Grande y Funcional -->
+                <div class="w-full md:flex-1 max-w-2xl order-3 md:order-2">
+                    <form id="globalSearchForm" class="ml-search-box flex items-center bg-white rounded-lg overflow-hidden border border-amber-200/80">
+                        <input
+                            type="text"
+                            id="globalSearchInput"
+                            placeholder="Buscar términos SST, leyes (Res. 0312, Ley 1562), riesgos TI o áreas de TolimaSoft..."
+                            class="w-full px-4 py-2.5 text-sm text-slate-800 placeholder-slate-400 outline-none bg-transparent"
+                            aria-label="Buscador global SST"
+                        >
+                        <button
+                            type="button"
+                            id="clearGlobalSearch"
+                            class="hidden px-2.5 text-slate-400 hover:text-slate-600 text-xs font-bold"
+                            title="Limpiar búsqueda"
+                            aria-label="Limpiar búsqueda"
+                        >
+                            ✕
+                        </button>
+                        <div class="h-6 w-px bg-slate-200"></div>
+                        <button
+                            type="submit"
+                            class="px-4 py-2.5 text-slate-600 hover:text-blue-600 hover:bg-blue-50/60 transition-colors flex items-center justify-center"
+                            aria-label="Buscar"
+                        >
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"/>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Badge SENA / ADSO -->
+                <div class="flex items-center gap-2 order-2 md:order-3 shrink-0">
+                    <div class="bg-blue-100/90 border border-blue-200 text-blue-800 px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5 shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        SENA • ADSO 228118
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fila Inferior: Ubicación + Navegación Rápida + Descarga JSON -->
+            <div class="flex items-center justify-between gap-4 mt-2.5 pt-1.5 border-t border-amber-300/40 text-xs">
+                <!-- Ubicación estilo "Enviar a..." -->
+                <div class="hidden sm:flex items-center gap-1.5 text-slate-700 shrink-0">
+                    <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                    <div class="leading-none">
+                        <span class="block text-[10px] text-slate-600">Sede Principal</span>
+                        <span class="font-semibold text-slate-900">Ibagué, Tolima (32 trab.)</span>
+                    </div>
+                </div>
+
+                <!-- Categorías / Pestañas de Navegación -->
+                <nav class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-0.5" aria-label="Navegación de actividades">
+                    <button type="button" data-nav="all" class="nav-pill-btn active px-3 py-1.5 rounded-lg font-semibold bg-white/85 text-blue-700 shadow-sm transition-all whitespace-nowrap cursor-pointer">
+                        🏠 Vista Completa
+                    </button>
+                    <button type="button" data-nav="sec-empresa" class="nav-pill-btn px-3 py-1.5 rounded-lg font-medium text-slate-700 hover:bg-white/60 transition-all whitespace-nowrap cursor-pointer">
+                        🏢 Empresa Base (Act. 1)
+                    </button>
+                    <button type="button" data-nav="sec-glosario" class="nav-pill-btn px-3 py-1.5 rounded-lg font-medium text-slate-700 hover:bg-white/60 transition-all whitespace-nowrap cursor-pointer">
+                        📖 Glosario 30 Términos (Act. 2)
+                    </button>
+                    <button type="button" data-nav="sec-taller" class="nav-pill-btn px-3 py-1.5 rounded-lg font-medium text-slate-700 hover:bg-white/60 transition-all whitespace-nowrap cursor-pointer">
+                        ⚖️ Taller Legal 20 Preguntas (Act. 3)
+                    </button>
+                    <button type="button" data-nav="sec-investigacion" class="nav-pill-btn px-3 py-1.5 rounded-lg font-medium text-slate-700 hover:bg-white/60 transition-all whitespace-nowrap cursor-pointer">
+                        🔍 Investigación AT Caso 19 (Act. 4)
+                    </button>
+                </nav>
+
+                <!-- Botón Descargar JSON -->
+                <button
+                    type="button"
+                    id="downloadJsonBtn"
+                    class="shrink-0 bg-emerald-100 hover:bg-emerald-200 text-emerald-800 border border-emerald-300 font-bold px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer shadow-sm"
+                >
+                    <span>⬇️</span>
+                    <span class="hidden lg:inline">Descargar</span> glosario.json
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Banner de Resultados de Búsqueda Global (Visible solo cuando hay filtro activo) -->
+    <div id="searchStatusBanner" class="hidden bg-blue-50 border-b border-blue-200 py-2.5 px-4" role="status" aria-live="polite">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-sm">
+            <div class="flex items-center gap-2 text-blue-900">
+                <span>🔍</span>
+                <span id="searchStatusText" class="font-medium">Mostrando resultados...</span>
+            </div>
+            <button type="button" id="resetSearchBannerBtn" class="text-xs font-bold text-blue-700 hover:underline bg-white px-3 py-1 rounded-md border border-blue-200 cursor-pointer">
+                Limpiar filtro y ver todo
+            </button>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         2. CARRUSEL PRINCIPAL HERO (ESTILO MERCADO LIBRE PANORÁMICO)
+         ========================================================================== -->
+    <section id="sec-empresa" class="relative">
+        <div class="ml-hero-carousel h-[320px] sm:h-[380px] md:h-[420px]" id="heroCarousel">
+            <div id="carouselTrack" class="flex h-full transition-transform duration-500 ease-out">
+                <!-- Diapositivas renderizadas por JS -->
+            </div>
+
+            <!-- Flechas laterales flotantes estilo Mercado Libre -->
+            <button type="button" id="carouselPrev" class="ml-carousel-arrow left-0 rounded-r-full" aria-label="Anterior">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                </svg>
+            </button>
+            <button type="button" id="carouselNext" class="ml-carousel-arrow right-0 rounded-l-full" aria-label="Siguiente">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                </svg>
+            </button>
+
+            <!-- Indicadores de puntos -->
+            <div id="carouselDots" class="absolute bottom-14 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 bg-white/80 backdrop-blur-sm px-3 py-1.5 rounded-full shadow-sm">
+                <!-- Puntos renderizados por JS -->
+            </div>
+
+            <!-- Degradado inferior hacia el fondo gris perla -->
+            <div class="ml-hero-fade-bottom"></div>
+        </div>
+
+        <!-- ======================================================================
+             3. TARJETAS DE ACCESO RÁPIDO TIPO "BENEFICIOS / CATEGORÍAS" (ACT. 1)
+             ====================================================================== -->
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 -mt-12 relative z-20">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Tarjeta 1 -->
+                <div class="ml-card ml-card-hover p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Actividad Económica</span>
+                            <span class="w-9 h-9 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center text-lg">💻</span>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-base mb-1.5">Fábrica de Software y Nube</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Desarrollo de software a la medida, arquitectura cloud, aseguramiento QA y soporte técnico para mipymes en Ibagué.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700">Sector TI • Servicios</span>
+                        <span class="text-xs font-semibold text-blue-600">Act. 1</span>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 2 -->
+                <div class="ml-card ml-card-hover p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Planta de Personal</span>
+                            <span class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-lg">👥</span>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-base mb-1.5">32 Trabajadores Activos</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Modalidad híbrida: <strong>20 colaboradores presenciales</strong> en sede Ibagué y <strong>12 en teletrabajo / trabajo en casa</strong>.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700">100% Afiliados ARL</span>
+                        <span class="text-xs font-semibold text-blue-600">Híbrido</span>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 3 -->
+                <div class="ml-card ml-card-hover p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Clasificación ARL</span>
+                            <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-lg">🛡️</span>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-base mb-1.5">Riesgo I y Riesgo II</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            <strong>Riesgo I:</strong> Desarrollo y gestión. <strong>Riesgo II:</strong> Soporte técnico, cableado estructurado y cuarto de servidores.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">Decreto 768/2022</span>
+                        <span class="text-xs font-semibold text-blue-600">COPASST</span>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 4 -->
+                <div class="ml-card ml-card-hover p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Estándares Mínimos</span>
+                            <span class="w-9 h-9 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center text-lg">📋</span>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-base mb-1.5">21 Estándares (Art. 9)</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Por tener entre 11 y 50 trabajadores en Riesgo I y II, aplica el <strong>Art. 9 de la Resolución 0312 de 2019</strong>.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700">Res. 0312 de 2019</span>
+                        <a href="#sec-taller" class="text-xs font-semibold text-blue-600 hover:underline">Ver P. 20 →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Franja de Rol del Área de TI -->
+            <div class="ml-card mt-4 p-5 bg-gradient-to-r from-white via-blue-50/40 to-emerald-50/40 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                <div class="flex items-start gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0 font-bold text-lg shadow-sm">
+                        &lt;/&gt;
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h2 class="font-bold text-slate-900 text-base">Rol Estratégico del Área de TI en TolimaSoft Soluciones TI S.A.S.</h2>
+                            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-800">Núcleo Misional</span>
+                        </div>
+                        <p class="text-sm text-slate-600 mt-1">
+                            El equipo de Tecnologías de la Información analiza, codifica, prueba (QA), despliega y soporta plataformas web y móviles orientadas a servicios para mipymes, garantizando la continuidad operativa de servidores, redes y ciberseguridad.
+                        </p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-2 shrink-0">
+                    <span class="text-xs font-medium bg-slate-100 text-slate-700 px-3 py-1.5 rounded-lg">🖥️ Desarrollo</span>
+                    <span class="text-xs font-medium bg-slate-100 text-slate-700 px-3 py-1.5 rounded-lg">🗄️ Servidores</span>
+                    <span class="text-xs font-medium bg-slate-100 text-slate-700 px-3 py-1.5 rounded-lg">🛠️ Soporte QA</span>
+                    <span class="text-xs font-medium bg-slate-100 text-slate-700 px-3 py-1.5 rounded-lg">♻️ RAEE</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         CONTENIDO PRINCIPAL: CATÁLOGO GLOSARIO (ACT. 2) + PREGUNTAS LEGALES (ACT. 3)
+         ========================================================================== -->
+    <main class="max-w-7xl mx-auto w-full px-3 sm:px-6 py-8 space-y-10 flex-1">
+
+        <!-- ======================================================================
+             4. CATÁLOGO INTERACTIVO DEL GLOSARIO (ACTIVIDAD 2 - ESTILO PRODUCTOS)
+             ====================================================================== -->
+        <section id="sec-glosario" class="scroll-mt-28">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5">
+                <div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-800">Actividad 2 • Contextualización</span>
+                        <span id="glossaryCounterBadge" class="text-xs font-semibold text-slate-500">30 términos disponibles</span>
+                    </div>
+                    <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight">Glosario Técnico de SST aplicado al Desarrollo de Software</h2>
+                    <p class="text-sm text-slate-600">Haz clic o presiona Enter en cualquier tarjeta para abrir la vista rápida con detalle normativo o descarga el archivo JSON.</p>
+                </div>
+
+                <!-- Filtros estilo E-commerce -->
+                <div class="flex flex-wrap items-center gap-2" id="glossaryCategoryFilters">
+                    <button type="button" data-cat="todos" class="cat-filter-btn active px-3.5 py-2 rounded-lg text-xs font-bold bg-blue-600 text-white shadow-sm cursor-pointer transition-all">
+                        Todos (30)
+                    </button>
+                    <button type="button" data-cat="Normatividad" class="cat-filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:border-blue-300 cursor-pointer transition-all">
+                        📜 Normatividad
+                    </button>
+                    <button type="button" data-cat="Riesgos TI" class="cat-filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:border-blue-300 cursor-pointer transition-all">
+                        ⚡ Riesgos TI
+                    </button>
+                    <button type="button" data-cat="Prevención y Control" class="cat-filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:border-blue-300 cursor-pointer transition-all">
+                        🛡️ Prevención y Control
+                    </button>
+                </div>
+            </div>
+
+            <!-- Cuadrícula de Productos / Términos SST -->
+            <div id="glossaryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                <!-- Tarjetas renderizadas dinámicamente por JS -->
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             5. PREGUNTAS Y RESPUESTAS (ACTIVIDAD 3 - ESTILO PREGUNTAS AL VENDEDOR)
+             ====================================================================== -->
+        <section id="sec-taller" class="scroll-mt-28">
+            <div class="ml-card p-5 sm:p-8">
+                <!-- Cabecera de sección -->
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-200">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded bg-blue-100 text-blue-800">Actividad 3 • Apropiación Normativa</span>
+                        <h2 class="text-2xl font-extrabold text-slate-900 mt-1.5">Preguntas y respuestas sobre Legislación Básica en SST</h2>
+                        <p class="text-sm text-slate-600 mt-0.5">20 puntos sustentados con la normatividad colombiana vigente y vinculados a <strong>TolimaSoft Soluciones TI S.A.S.</strong></p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" id="expandAllFaqBtn" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 transition-colors cursor-pointer">
+                            ➕ Expandir todas
+                        </button>
+                        <button type="button" id="collapseAllFaqBtn" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition-colors cursor-pointer">
+                            ➖ Contraer todas
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Buscador específico estilo "Pregúntale al vendedor" -->
+                <div class="my-6 bg-slate-50 p-4 rounded-xl border border-slate-200/80">
+                    <label for="faqSearchInput" class="block text-sm font-bold text-slate-800 mb-2">Busca en las 20 preguntas legales de SST</label>
+                    <div class="flex flex-col sm:flex-row gap-2.5">
+                        <input
+                            type="text"
+                            id="faqSearchInput"
+                            placeholder="Escribe una ley, sigla o tema (ej. Res. 0312, Ley 100, COPASST, acoso laboral, teletrabajo, 1401)..."
+                            class="flex-1 bg-white border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 rounded-lg px-4 py-2.5 text-sm outline-none transition-all"
+                        >
+                        <button
+                            type="button"
+                            id="faqClearBtn"
+                            class="px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition-colors cursor-pointer shrink-0"
+                        >
+                            Ver todas (20)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Listado de Preguntas y Respuestas con Línea Guía Vertical -->
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="font-bold text-slate-800 text-base">Últimas consultas normativas resueltas</h3>
+                    <span id="faqCounterText" class="text-xs font-semibold text-slate-500">Mostrando 20 de 20 preguntas</span>
+                </div>
+
+                <div id="faqContainer" class="divide-y divide-slate-100">
+                    <!-- Preguntas renderizadas por JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             6. TALLER DE INVESTIGACIÓN DE ACCIDENTE DE TRABAJO (ACTIVIDAD 4 - CASO 19)
+             ====================================================================== -->
+        <section id="sec-investigacion" class="scroll-mt-28">
+            <div class="ml-card overflow-hidden">
+                <!-- Banner Superior Caso 19 Estilo Mercado Libre -->
+                <div class="bg-gradient-to-r from-amber-100 via-yellow-100 to-emerald-50 px-5 sm:px-8 py-6 border-b border-amber-200/80">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2 mb-2">
+                                <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded bg-blue-600 text-white shadow-sm">
+                                    Actividad 4 • RAP 02 y RAP 04
+                                </span>
+                                <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-amber-200/90 text-amber-950 border border-amber-300">
+                                    Resolución 1401 de 2007 (Plazo legal: 15 días)
+                                </span>
+                                <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-300">
+                                    🎬 Insumo Video Remotion (Act. 5)
+                                </span>
+                            </div>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                                Caso 19: Caída por baldosa de piso falso mal encajada en Datacenter
+                            </h2>
+                            <p class="text-sm text-slate-700 mt-1 max-w-3xl">
+                                Investigación técnica del accidente de trabajo ocurrido en la Sala de Servidores y Racks de Comunicaciones (Área 02 - Riesgo II) de <strong>TolimaSoft Soluciones TI S.A.S.</strong>
+                            </p>
+                        </div>
+
+                        <!-- Botones de Acción Rápida del Informe -->
+                        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                            <button
+                                type="button"
+                                id="copyAct4ReportBtn"
+                                class="px-4 py-2.5 rounded-xl text-xs font-bold bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 shadow-sm transition-all cursor-pointer flex items-center gap-1.5"
+                            >
+                                <span>📋</span> Copiar Informe
+                            </button>
+                            <button
+                                type="button"
+                                id="downloadAct4MdBtn"
+                                class="px-4 py-2.5 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition-all cursor-pointer flex items-center gap-1.5"
+                            >
+                                <span>⬇️</span> Descargar Informe (.md)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cuerpo de la Investigación -->
+                <div class="p-5 sm:p-8 space-y-8">
+
+                    <!-- BLOQUE 1: Ficha Técnica y Relato Oficial de los Hechos (Art. 9 y 10 Res. 1401/2007) -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <!-- Datos Generales del Evento -->
+                        <div class="lg:col-span-5 bg-slate-50 rounded-xl p-5 border border-slate-200/90 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-200">
+                                    <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">1. Datos Generales del Evento</span>
+                                    <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-red-100 text-red-700">AT Grave • Riesgo II</span>
+                                </div>
+                                <dl class="space-y-2.5 text-xs">
+                                    <div class="flex justify-between gap-2 py-1 border-b border-slate-200/60">
+                                        <dt class="font-semibold text-slate-500">Empresa / Sede:</dt>
+                                        <dd class="font-bold text-slate-900 text-right">TolimaSoft Soluciones TI S.A.S. (Ibagué)</dd>
+                                    </div>
+                                    <div class="flex justify-between gap-2 py-1 border-b border-slate-200/60">
+                                        <dt class="font-semibold text-slate-500">Lugar exacto:</dt>
+                                        <dd class="font-bold text-slate-900 text-right">Área 02 • Sala de Servidores / Datacenter</dd>
+                                    </div>
+                                    <div class="flex justify-between gap-2 py-1 border-b border-slate-200/60">
+                                        <dt class="font-semibold text-slate-500">Trabajador lesionado:</dt>
+                                        <dd class="font-bold text-slate-900 text-right">Ingeniero de Infraestructura y Redes (34 años)</dd>
+                                    </div>
+                                    <div class="flex justify-between gap-2 py-1 border-b border-slate-200/60">
+                                        <dt class="font-semibold text-slate-500">Tipo de lesión:</dt>
+                                        <dd class="font-bold text-red-700 text-right">Esguince grave (Grado II-III) en rodilla derecha</dd>
+                                    </div>
+                                    <div class="flex justify-between gap-2 py-1 border-b border-slate-200/60">
+                                        <dt class="font-semibold text-slate-500">Agente y mecanismo:</dt>
+                                        <dd class="font-bold text-slate-900 text-right">Piso técnico elevado (hueco 40 cm) / Caída a nivel</dd>
+                                    </div>
+                                    <div class="flex justify-between gap-2 py-1">
+                                        <dt class="font-semibold text-slate-500">Equipo investigador (Art. 7):</dt>
+                                        <dd class="font-bold text-blue-700 text-right">Jefe TI + Rep. COPASST + Coord. SG-SST</dd>
+                                    </div>
+                                </dl>
+                            </div>
+
+                            <div class="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between text-[11px] text-slate-500">
+                                <span>Código FURAT: #TS-2025-019</span>
+                                <span class="font-bold text-emerald-700">✓ Investigado dentro de los 15 días</span>
+                            </div>
+                        </div>
+
+                        <!-- Relato Completo y Objetivo del Accidente -->
+                        <div class="lg:col-span-7 flex flex-col justify-between bg-white rounded-xl p-5 border border-slate-200 shadow-sm">
+                            <div>
+                                <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
+                                    <span class="text-xs font-extrabold uppercase tracking-wider text-blue-700">2. Relato Oficial de los Hechos (Art. 9 y 10 Res. 1401/2007)</span>
+                                    <span class="text-xs font-bold text-slate-400">Caso Seleccionado #19</span>
+                                </div>
+
+                                <div class="bg-amber-50/70 border-l-4 border-amber-400 p-3.5 rounded-r-xl mb-4">
+                                    <p class="text-xs font-bold uppercase text-amber-900 mb-1">Descripción del Caso 19:</p>
+                                    <p class="text-sm text-slate-800 leading-relaxed">
+                                        "Al inspeccionar el cableado subterráneo en la sala de servidores, un técnico deja parcialmente levantada una baldosa del piso técnico sin colocar conos de señalización; al retroceder, otro ingeniero pisa el borde inestable, hunde la pierna en el hueco de 40 cm y sufre esguince grave de rodilla."
+                                    </p>
+                                </div>
+
+                                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Reconstrucción cronológica en TolimaSoft:</h3>
+                                <p class="text-sm text-slate-600 leading-relaxed">
+                                    Siendo las 10:15 a. m., durante una verificación de latencia en el troncal de fibra óptica bajo el piso falso del cuarto de servidores (Área 02), el técnico de soporte retiró con ventosa una baldosa modular de 60×60 cm frente al Rack 03. Al ausentarse 4 minutos por una certificadora de red al laboratorio, dejó la baldosa superpuesta y desnivelada sobre el pedestal metálico sin instalar conos ni cinta perimetral. Simultáneamente, el Ingeniero de Infraestructura verificaba los indicadores LED frontales del Rack 02; al dar un paso hacia atrás para visualizar la bandeja superior, apoyó su pie derecho sobre el borde inestable de la baldosa, la cual basculó provocando la caída brusca de su extremidad dentro de la cavidad de 40 cm de profundidad y generando rotación forzada con esguince grave de rodilla.
+                                </p>
+                            </div>
+
+                            <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2">
+                                <span class="text-[11px] font-bold px-2.5 py-1 rounded-md bg-slate-100 text-slate-700">📍 Pasillo frío entre Racks 02 y 03</span>
+                                <span class="text-[11px] font-bold px-2.5 py-1 rounded-md bg-slate-100 text-slate-700">🚑 Primeros auxilios por Brigada SST</span>
+                                <span class="text-[11px] font-bold px-2.5 py-1 rounded-md bg-slate-100 text-slate-700">🏥 Traslado a IPS adscrita a ARL</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BLOQUE 2: Diferenciación de Causas Inmediatas y Causas Básicas (Art. 6 Res. 1401/2007 / NTC 3701) -->
+                    <div>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                            <div>
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">3. Clasificación Técnica de Causas (NTC 3701 / Res. 1401 de 2007)</span>
+                                <h3 class="text-lg font-extrabold text-slate-900">Diferenciación entre Causas Inmediatas y Causas Básicas</h3>
+                            </div>
+                            <span class="text-xs font-semibold text-slate-500">4 categorías normativas obligatorias</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                            <!-- Causa Inmediata 1: Actos Subestándar -->
+                            <div class="rounded-xl p-4 bg-amber-50/70 border border-amber-200 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-[11px] font-extrabold uppercase px-2 py-0.5 rounded bg-amber-200 text-amber-900">Causa Inmediata</span>
+                                        <span class="text-lg">⚠️</span>
+                                    </div>
+                                    <h4 class="font-bold text-slate-900 text-sm mb-2">Actos Subestándar (Inseguros)</h4>
+                                    <ul class="space-y-2 text-xs text-slate-700 list-disc pl-4">
+                                        <li>Abandonar temporalmente la abertura del piso técnico dejando la baldosa mal encajada y sin demarcación.</li>
+                                        <li>Omitir la colocación de conos reflectivos o barrera retráctil antes de retirarse por herramientas.</li>
+                                        <li>Desplazarse hacia atrás (en reversa) dentro del pasillo de racks sin verificar visualmente la superficie de apoyo.</li>
+                                    </ul>
+                                </div>
+                                <div class="mt-3 pt-2 border-t border-amber-200/60 text-[11px] font-semibold text-amber-800">
+                                    Comportamiento humano observable
+                                </div>
+                            </div>
+
+                            <!-- Causa Inmediata 2: Condiciones Subestándar -->
+                            <div class="rounded-xl p-4 bg-orange-50/70 border border-orange-200 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-[11px] font-extrabold uppercase px-2 py-0.5 rounded bg-orange-200 text-orange-900">Causa Inmediata</span>
+                                        <span class="text-lg">🕳️</span>
+                                    </div>
+                                    <h4 class="font-bold text-slate-900 text-sm mb-2">Condiciones Subestándar (Inseguras)</h4>
+                                    <ul class="space-y-2 text-xs text-slate-700 list-disc pl-4">
+                                        <li>Baldosa de piso falso desencajada con desnivel inestable sobre cavidad subterránea de 40 cm.</li>
+                                        <li>Ausencia total de conos, cinta de peligro o baliza luminosa en el punto de inspección dentro del datacenter.</li>
+                                        <li>Pasillo reducido entre gabinetes con tránsito simultáneo de dos trabajadores sin delimitación de zona de obra.</li>
+                                    </ul>
+                                </div>
+                                <div class="mt-3 pt-2 border-t border-orange-200/60 text-[11px] font-semibold text-orange-800">
+                                    Condición física/locativa del entorno
+                                </div>
+                            </div>
+
+                            <!-- Causa Básica 1: Factores Personales -->
+                            <div class="rounded-xl p-4 bg-blue-50/70 border border-blue-200 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-[11px] font-extrabold uppercase px-2 py-0.5 rounded bg-blue-200 text-blue-900">Causa Básica</span>
+                                        <span class="text-lg">🧠</span>
+                                    </div>
+                                    <h4 class="font-bold text-slate-900 text-sm mb-2">Factores Personales</h4>
+                                    <ul class="space-y-2 text-xs text-slate-700 list-disc pl-4">
+                                        <li>Exceso de confianza al asumir que una ausencia "de pocos minutos" no requería señalizar el hueco.</li>
+                                        <li>Atención focalizada del ingeniero lesionado en los LEDs del servidor superior, reduciendo su percepción del piso.</li>
+                                        <li>Deficiente comunicación verbal entre compañeros que compartían el mismo cuarto de servidores.</li>
+                                    </ul>
+                                </div>
+                                <div class="mt-3 pt-2 border-t border-blue-200/60 text-[11px] font-semibold text-blue-800">
+                                    Actitud, percepción y comunicación
+                                </div>
+                            </div>
+
+                            <!-- Causa Básica 2: Factores del Trabajo -->
+                            <div class="rounded-xl p-4 bg-purple-50/70 border border-purple-200 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-[11px] font-extrabold uppercase px-2 py-0.5 rounded bg-purple-200 text-purple-900">Causa Básica</span>
+                                        <span class="text-lg">⚙️</span>
+                                    </div>
+                                    <h4 class="font-bold text-slate-900 text-sm mb-2">Factores del Trabajo</h4>
+                                    <ul class="space-y-2 text-xs text-slate-700 list-disc pl-4">
+                                        <li>Inexistencia de un Procedimiento de Trabajo Seguro (PTS) específico para apertura de piso técnico en datacenter.</li>
+                                        <li>Falta de un kit fijo de demarcación (conos plegables, barrera y ventosa) disponible dentro del cuarto de servidores.</li>
+                                        <li>Ausencia de lista de chequeo preoperacional y supervisión en ventanas de mantenimiento simultáneo.</li>
+                                    </ul>
+                                </div>
+                                <div class="mt-3 pt-2 border-t border-purple-200/60 text-[11px] font-semibold text-purple-800">
+                                    Fallas de gestión, normas y recursos
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BLOQUE 3: Metodología de Análisis de Causas Raíz (Pestañas Interactivas: 5 Porqués + Ishikawa) -->
+                    <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/90">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-200">
+                            <div>
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-blue-700">4. Análisis de Causas Raíz (Art. 6 Res. 1401 de 2007)</span>
+                                <h3 class="text-lg font-extrabold text-slate-900">Aplicación combinada: Técnica de los 5 Porqués y Espina de Pescado (Ishikawa)</h3>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button type="button" data-method-tab="5porques" class="method-tab-btn active px-3.5 py-2 rounded-lg text-xs font-bold bg-blue-600 text-white shadow-sm cursor-pointer transition-all">
+                                    🔢 Cadena 5 Porqués
+                                </button>
+                                <button type="button" data-method-tab="ishikawa" class="method-tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:border-blue-300 cursor-pointer transition-all">
+                                    🐟 Diagrama Ishikawa (6M)
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Vista 1: Los 5 Porqués -->
+                        <div id="methodPanel5Porques" class="grid grid-cols-1 md:grid-cols-5 gap-3">
+                            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm relative">
+                                <span class="inline-block text-[11px] font-extrabold bg-blue-100 text-blue-800 px-2 py-0.5 rounded mb-2">1. ¿Por qué ocurrió la lesión?</span>
+                                <p class="text-xs font-bold text-slate-900 mb-1">¿Por qué el ingeniero sufrió esguince grave de rodilla?</p>
+                                <p class="text-xs text-slate-600 leading-relaxed">Porque al dar un paso atrás pisó una baldosa inestable del piso falso y su pierna derecha cayó en un hueco de 40 cm.</p>
+                            </div>
+
+                            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm relative">
+                                <span class="inline-block text-[11px] font-extrabold bg-blue-100 text-blue-800 px-2 py-0.5 rounded mb-2">2. ¿Por qué estaba inestable?</span>
+                                <p class="text-xs font-bold text-slate-900 mb-1">¿Por qué la baldosa del datacenter estaba mal encajada?</p>
+                                <p class="text-xs text-slate-600 leading-relaxed">Porque otro técnico inspeccionaba el cableado subterráneo y la dejó parcialmente levantada al salir a buscar una herramienta.</p>
+                            </div>
+
+                            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm relative">
+                                <span class="inline-block text-[11px] font-extrabold bg-amber-100 text-amber-900 px-2 py-0.5 rounded mb-2">3. ¿Por qué no lo advirtió?</span>
+                                <p class="text-xs font-bold text-slate-900 mb-1">¿Por qué el ingeniero no vio la baldosa levantada?</p>
+                                <p class="text-xs text-slate-600 leading-relaxed">Porque retrocedió mirando los LEDs del rack y no había conos, cinta perimetral ni aviso verbal que alertara del hueco abierto.</p>
+                            </div>
+
+                            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm relative">
+                                <span class="inline-block text-[11px] font-extrabold bg-amber-100 text-amber-900 px-2 py-0.5 rounded mb-2">4. ¿Por qué no señalizó?</span>
+                                <p class="text-xs font-bold text-slate-900 mb-1">¿Por qué el técnico no colocó conos ni cerró la baldosa?</p>
+                                <p class="text-xs text-slate-600 leading-relaxed">Porque no existían conos dentro de la sala de servidores y subestimó el riesgo pensando que tardaría solo un par de minutos.</p>
+                            </div>
+
+                            <div class="bg-emerald-50 p-4 rounded-xl border-2 border-emerald-400 shadow-sm relative">
+                                <span class="inline-block text-[11px] font-extrabold bg-emerald-600 text-white px-2 py-0.5 rounded mb-2">5. CAUSA RAÍZ DEL SISTEMA</span>
+                                <p class="text-xs font-bold text-emerald-950 mb-1">¿Por qué no había kit ni protocolo obligatorio?</p>
+                                <p class="text-xs text-emerald-900 leading-relaxed">Porque TolimaSoft carecía de un <strong>Procedimiento de Trabajo Seguro (PTS) para apertura de piso técnico</strong>, kit fijo de demarcación y coordinación de tareas simultáneas.</p>
+                            </div>
+                        </div>
+
+                        <!-- Vista 2: Espina de Pescado (Ishikawa 6M) -->
+                        <div id="methodPanelIshikawa" class="hidden grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                            <div class="bg-white p-4 rounded-xl border border-slate-200">
+                                <span class="text-xs font-extrabold text-blue-700 uppercase">1. Método (Procedimientos)</span>
+                                <p class="text-xs text-slate-600 mt-1">Ausencia de estándar documentado (PTS) que prohíba dejar cavidades de piso falso abiertas sin encajar o sin barrera física.</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-xl border border-slate-200">
+                                <span class="text-xs font-extrabold text-blue-700 uppercase">2. Mano de Obra (Personas)</span>
+                                <p class="text-xs text-slate-600 mt-1">Omisión de aviso entre compañeros en tareas simultáneas, exceso de confianza y desplazamiento en reversa sin chequeo visual.</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-xl border border-slate-200">
+                                <span class="text-xs font-extrabold text-blue-700 uppercase">3. Materiales y Equipos</span>
+                                <p class="text-xs text-slate-600 mt-1">Falta de estación fija con conos reflectivos, barra perimetral retráctil, rejilla temporal de protección y ventosa certificada en el datacenter.</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-xl border border-slate-200">
+                                <span class="text-xs font-extrabold text-blue-700 uppercase">4. Medio Ambiente (Entorno TI)</span>
+                                <p class="text-xs text-slate-600 mt-1">Pasillo estrecho entre racks de 42U con sombra proyectada sobre el piso técnico y ruido de ventilación que reduce la alerta auditiva.</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-xl border border-slate-200">
+                                <span class="text-xs font-extrabold text-blue-700 uppercase">5. Maquinaria / Infraestructura</span>
+                                <p class="text-xs text-slate-600 mt-1">Baldosas modulares de piso falso sin cinta perimetral fotoluminiscente en los bordes del bastidor subterráneo.</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-xl border border-slate-200">
+                                <span class="text-xs font-extrabold text-blue-700 uppercase">6. Medición / Supervisión SST</span>
+                                <p class="text-xs text-slate-600 mt-1">Las inspecciones mensuales del COPASST verificaban extintores y UPS, pero no incluían el protocolo de apertura de piso falso.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BLOQUE 4: Plan de Acción según Jerarquía de Controles (Decreto 1072 de 2015, Art. 2.2.4.6.24) -->
+                    <div>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                            <div>
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-blue-700">5. Plan de Acción y Medidas Correctivas / Preventivas</span>
+                                <h3 class="text-lg font-extrabold text-slate-900">Intervención estructurada por Jerarquía de Controles (Art. 2.2.4.6.24 Decreto 1072/2015)</h3>
+                            </div>
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">Seguimiento por COPASST</span>
+                        </div>
+
+                        <div class="overflow-x-auto rounded-xl border border-slate-200 shadow-sm">
+                            <table class="w-full text-left border-collapse bg-white text-xs">
+                                <thead>
+                                    <tr class="bg-slate-100 text-slate-700 border-b border-slate-200 uppercase text-[11px] font-extrabold">
+                                        <th class="py-3 px-4">Nivel / Jerarquía de Control</th>
+                                        <th class="py-3 px-4">Medida Correctiva / Preventiva en TolimaSoft</th>
+                                        <th class="py-3 px-4">Tipo de Causa Intervenida</th>
+                                        <th class="py-3 px-4">Responsable</th>
+                                        <th class="py-3 px-4">Fecha / Plazo</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200/80 text-slate-700">
+                                    <tr class="hover:bg-blue-50/30">
+                                        <td class="py-3.5 px-4 font-extrabold text-rose-700 whitespace-nowrap">
+                                            1. Eliminación / Sustitución
+                                        </td>
+                                        <td class="py-3.5 px-4 leading-relaxed">
+                                            Instalar <strong>mirillas de acrílico transparente de alta resistencia</strong> en los 2 puntos críticos de inspección del troncal de fibra y migrar el monitoreo de enlaces a telemetría SNMP para eliminar el 80% de aperturas manuales del piso falso.
+                                        </td>
+                                        <td class="py-3.5 px-4">Condición Subestándar / Factor del Trabajo</td>
+                                        <td class="py-3.5 px-4 font-semibold text-slate-900">Líder de Infraestructura TI</td>
+                                        <td class="py-3.5 px-4 whitespace-nowrap font-bold text-emerald-700">15 días (Corto plazo)</td>
+                                    </tr>
+                                    <tr class="hover:bg-blue-50/30">
+                                        <td class="py-3.5 px-4 font-extrabold text-amber-700 whitespace-nowrap">
+                                            2. Controles de Ingeniería
+                                        </td>
+                                        <td class="py-3.5 px-4 leading-relaxed">
+                                            Adquirir e instalar una <strong>rejilla metálica temporal de seguridad (60×60 cm)</strong> que se encaja automáticamente al retirar cualquier baldosa, junto con barrera perimetral retráctil amarilla/negra y bordes fotoluminiscentes en pedestales.
+                                        </td>
+                                        <td class="py-3.5 px-4">Condición Subestándar</td>
+                                        <td class="py-3.5 px-4 font-semibold text-slate-900">Gerencia + Coord. SG-SST</td>
+                                        <td class="py-3.5 px-4 whitespace-nowrap font-bold text-emerald-700">7 días (Inmediato)</td>
+                                    </tr>
+                                    <tr class="hover:bg-blue-50/30">
+                                        <td class="py-3.5 px-4 font-extrabold text-blue-700 whitespace-nowrap">
+                                            3. Controles Administrativos
+                                        </td>
+                                        <td class="py-3.5 px-4 leading-relaxed">
+                                            Estandarizar el <strong>PTS-TI-04 (Apertura Segura de Piso Técnico)</strong>: regla de "Cero Huecos Desatendidos", kit fijo de 4 conos con baliza LED dentro del datacenter, permiso de trabajo simultáneo y alerta obligatoria en voz alta al ingresar.
+                                        </td>
+                                        <td class="py-3.5 px-4">Acto Subestándar / Factores Personales y del Trabajo</td>
+                                        <td class="py-3.5 px-4 font-semibold text-slate-900">Coordinador SG-SST + COPASST</td>
+                                        <td class="py-3.5 px-4 whitespace-nowrap font-bold text-emerald-700">5 días (Inmediato)</td>
+                                    </tr>
+                                    <tr class="hover:bg-blue-50/30">
+                                        <td class="py-3.5 px-4 font-extrabold text-emerald-700 whitespace-nowrap">
+                                            4. EPP y Herramientas
+                                        </td>
+                                        <td class="py-3.5 px-4 leading-relaxed">
+                                            Dotar de <strong>doble ventosa ergonómica certificada</strong> para extracción nivelada de baldosas, calzado de seguridad dieléctrico con soporte tobillo/antideslizante y rodilleras acolchadas para personal de soporte e infraestructura.
+                                        </td>
+                                        <td class="py-3.5 px-4">Acto Subestándar / Protección Individual</td>
+                                        <td class="py-3.5 px-4 font-semibold text-slate-900">Responsable SG-SST</td>
+                                        <td class="py-3.5 px-4 whitespace-nowrap font-bold text-emerald-700">10 días (Corto plazo)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- BLOQUE 5: Explorador de los 30 Casos Propuestos de la Actividad 4 (Con Caso 19 preseleccionado) -->
+                    <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/90">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
+                            <div>
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Banco Oficial de Casos • Actividad 4</span>
+                                <h3 class="text-base font-extrabold text-slate-900">Consulta los 30 Casos de Accidentes Laborales en Entornos TI (Caso 19 Seleccionado)</h3>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <label for="caseSelectorDropdown" class="text-xs font-bold text-slate-700 shrink-0">Ver caso:</label>
+                                <select
+                                    id="caseSelectorDropdown"
+                                    class="bg-white border border-slate-300 focus:border-blue-500 rounded-lg px-3 py-2 text-xs font-semibold text-slate-800 outline-none cursor-pointer"
+                                >
+                                    <!-- Renderizado por JS con los 30 casos -->
+                                </select>
+                            </div>
+                        </div>
+
+                        <div id="selectedCasePreviewBox" class="bg-white p-4 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <!-- Detalle dinámico del caso consultado -->
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==========================================================================
+         MODAL DE VISTA RÁPIDA DE TÉRMINO (ESTILO DETALLE DE PRODUCTO MERCADO LIBRE)
+         ========================================================================== -->
+    <div id="termModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="modalTermTitle">
+        <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden animate-modal">
+            <!-- Barra superior modal -->
+            <div class="bg-yellow-200/80 px-6 py-3.5 flex items-center justify-between border-b border-amber-200">
+                <div class="flex items-center gap-2">
+                    <span id="modalTermNum" class="text-xs font-extrabold bg-blue-600 text-white px-2.5 py-0.5 rounded-md">#01</span>
+                    <span id="modalTermCat" class="text-xs font-bold text-slate-800">Normatividad</span>
+                </div>
+                <button type="button" id="closeModalBtn" class="w-8 h-8 rounded-full bg-white/80 hover:bg-white text-slate-700 font-bold flex items-center justify-center cursor-pointer transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500" aria-label="Cerrar modal">
+                    ✕
+                </button>
+            </div>
+
+            <!-- Contenido del modal -->
+            <div class="p-6 space-y-4">
+                <div>
+                    <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-800 mb-2">
+                        ✓ Aplicado a Entorno TI
+                    </span>
+                    <h3 id="modalTermTitle" class="text-2xl font-extrabold text-slate-900">Título del Término</h3>
+                    <p id="modalTermNorma" class="text-xs font-semibold text-blue-600 mt-1">Referencia normativa</p>
+                </div>
+
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/80">
+                    <span class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Definición Técnica</span>
+                    <p id="modalTermDef" class="text-sm text-slate-700 leading-relaxed"></p>
+                </div>
+
+                <div class="bg-emerald-50/70 p-4 rounded-xl border border-emerald-200">
+                    <span class="block text-xs font-bold uppercase tracking-wider text-emerald-700 mb-1">💻 Ejemplo Observable en TolimaSoft Soluciones TI</span>
+                    <p id="modalTermExample" class="text-sm text-slate-800 leading-relaxed"></p>
+                </div>
+
+                <div class="pt-2 flex items-center justify-between gap-3">
+                    <button type="button" id="modalPrevTerm" class="px-4 py-2 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer transition-colors">
+                        ← Anterior
+                    </button>
+                    <button type="button" id="modalCopyTerm" class="px-4 py-2 rounded-lg text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white cursor-pointer transition-colors">
+                        📋 Copiar ficha del término
+                    </button>
+                    <button type="button" id="modalNextTerm" class="px-4 py-2 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer transition-colors">
+                        Siguiente →
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notificación Toast -->
+    <div id="toastNotification" class="fixed bottom-5 right-5 z-50 translate-y-24 opacity-0 transition-all duration-300 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-semibold flex items-center gap-2.5" role="status" aria-live="polite">
+        <span class="text-emerald-400">✔</span>
+        <span id="toastMessage">Acción completada</span>
+    </div>
+
+    <!-- Footer Institucional -->
+    <footer class="bg-white border-t border-slate-200 py-6 px-4 text-center text-xs text-slate-500">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <p><strong>TolimaSoft Soluciones TI S.A.S.</strong> • Ibagué, Tolima • Evidencia Actividades 1 a 4</p>
+            <p>SENA • Tecnólogo en Análisis y Desarrollo de Software (ADSO 228118) • Competencia 220601501</p>
+        </div>
+    </footer>
+
+    <!-- ==========================================================================
+         JAVASCRIPT COMPLETO, ACCESIBLE Y OPTIMIZADO
+         ========================================================================== -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+
+            // Función auxiliar para normalizar texto (búsquedas insensibles a mayúsculas y tildes)
+            const normalizeText = (str = "") =>
+                str.toString().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+            // ==================================================================
+            // 1. DATOS DEL CARRUSEL HERO (5 ÁREAS OPERATIVAS DE TOLIMASOFT)
+            // ==================================================================
+            const heroSlides = [
+                {
+                    badge: "ÁREA 01 • RIESGO I",
+                    title: "Estaciones de Desarrollo Frontend y Backend",
+                    subtitle: "Puestos ergonómicos con doble monitor, iluminación LED controlada y pausas visuales activas (Regla 20-20-20) para el equipo de programación en Ibagué.",
+                    tag: "Ergonomía Postural y Visual",
+                    image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&q=80",
+                    fallbackGradient: "from-blue-200 via-indigo-100 to-purple-200"
+                },
+                {
+                    badge: "ÁREA 02 • RIESGO II",
+                    title: "Sala de Servidores y Racks de Comunicaciones",
+                    subtitle: "Cuarto climatizado de acceso biométrico con gabinetes 42U anclados, respaldo eléctrico UPS, extintor de CO2 y protocolo obligatorio LOTO.",
+                    tag: "Seguridad Eléctrica y LOTO",
+                    image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1600&q=80",
+                    fallbackGradient: "from-emerald-200 via-teal-100 to-cyan-200"
+                },
+                {
+                    badge: "ÁREA 03 • RIESGO II",
+                    title: "Laboratorio de Soporte Técnico y Aseguramiento QA",
+                    subtitle: "Banco antiestático para diagnóstico de hardware, pruebas en dispositivos IoT y mantenimiento preventivo con uso de gafas y guantes anticorte.",
+                    tag: "Herramientas Aisladas y EPP",
+                    image: "https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=1600&q=80",
+                    fallbackGradient: "from-amber-200 via-yellow-100 to-orange-200"
+                },
+                {
+                    badge: "ÁREA 04 • RIESGO I (12 HÍBRIDOS)",
+                    title: "Estaciones de Teletrabajo y Trabajo en Casa",
+                    subtitle: "Espacios remotos reportados ante la ARL para los 12 desarrolladores híbridos, con valoración ergonómica y respeto a la desconexión laboral.",
+                    tag: "Cobertura ARL Remota",
+                    image: "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=1600&q=80",
+                    fallbackGradient: "from-sky-200 via-blue-100 to-indigo-200"
+                },
+                {
+                    badge: "ÁREA 05 • GESTIÓN AMBIENTAL",
+                    title: "Punto Ecológico y Zona de Acopio RAEE",
+                    subtitle: "Almacenamiento seguro y señalizado de baterías UPS, monitores y tarjetas electrónicas obsoletas para entrega a gestores ambientales autorizados.",
+                    tag: "Ley 1672 de 2013 • RAEE",
+                    image: "https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=1600&q=80",
+                    fallbackGradient: "from-emerald-200 via-lime-100 to-teal-200"
+                }
+            ];
+
+            const carouselTrack = document.getElementById("carouselTrack");
+            const carouselDots = document.getElementById("carouselDots");
+            const heroCarousel = document.getElementById("heroCarousel");
+            let activeSlide = 0;
+            let carouselTimer = null;
+
+            carouselTrack.innerHTML = heroSlides.map((slide, idx) => `
+                <div class="min-w-full h-full relative select-none">
+                    <img
+                        src="${slide.image}"
+                        alt="${slide.title}"
+                        class="w-full h-full object-cover"
+                        ${idx === 0 ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}
+                        onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                    >
+                    <div class="hidden w-full h-full bg-gradient-to-r ${slide.fallbackGradient}"></div>
+                    <div class="absolute inset-0 bg-gradient-to-r from-slate-900/75 via-slate-900/45 to-transparent"></div>
+                    <div class="absolute inset-0 max-w-7xl mx-auto px-6 sm:px-14 flex items-center">
+                        <div class="max-w-xl text-white pb-8">
+                            <div class="flex items-center gap-2 mb-2.5">
+                                <span class="bg-yellow-300 text-slate-900 text-[11px] font-extrabold px-2.5 py-0.5 rounded-md shadow-sm">
+                                    ${slide.badge}
+                                </span>
+                                <span class="bg-emerald-400/90 text-slate-950 text-[11px] font-bold px-2.5 py-0.5 rounded-md">
+                                    ${slide.tag}
+                                </span>
+                            </div>
+                            <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight drop-shadow-sm">
+                                ${slide.title}
+                            </h2>
+                            <p class="text-xs sm:text-base text-slate-100 mt-2.5 leading-relaxed max-w-lg">
+                                ${slide.subtitle}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            `).join("");
+
+            carouselDots.innerHTML = heroSlides.map((_, idx) => `
+                <button
+                    type="button"
+                    data-slide="${idx}"
+                    class="carousel-dot h-2 rounded-full transition-all cursor-pointer ${idx === 0 ? "w-6 bg-blue-600" : "w-2 bg-slate-400/70 hover:bg-slate-600"}"
+                    aria-label="Ir a diapositiva ${idx + 1}"
+                ></button>
+            `).join("");
+
+            const dotEls = carouselDots.querySelectorAll(".carousel-dot");
+
+            function updateCarousel(index) {
+                activeSlide = (index + heroSlides.length) % heroSlides.length;
+                carouselTrack.style.transform = `translateX(-${activeSlide * 100}%)`;
+                dotEls.forEach((dot, i) => {
+                    if (i === activeSlide) {
+                        dot.classList.remove("w-2", "bg-slate-400/70");
+                        dot.classList.add("w-6", "bg-blue-600");
+                    } else {
+                        dot.classList.remove("w-6", "bg-blue-600");
+                        dot.classList.add("w-2", "bg-slate-400/70");
+                    }
+                });
+            }
+
+            function startCarouselAuto() {
+                clearInterval(carouselTimer);
+                carouselTimer = setInterval(() => updateCarousel(activeSlide + 1), 5000);
+            }
+
+            document.getElementById("carouselPrev").addEventListener("click", () => {
+                updateCarousel(activeSlide - 1);
+                startCarouselAuto();
+            });
+
+            document.getElementById("carouselNext").addEventListener("click", () => {
+                updateCarousel(activeSlide + 1);
+                startCarouselAuto();
+            });
+
+            dotEls.forEach(dot => {
+                dot.addEventListener("click", () => {
+                    updateCarousel(Number(dot.dataset.slide));
+                    startCarouselAuto();
+                });
+            });
+
+            heroCarousel.addEventListener("mouseenter", () => clearInterval(carouselTimer));
+            heroCarousel.addEventListener("mouseleave", startCarouselAuto);
+            startCarouselAuto();
+
+            // ==================================================================
+            // 2. CATÁLOGO DE 30 TÉRMINOS DE SST (ACTIVIDAD 2)
+            // ==================================================================
+            const glosarioData = [
+                { id: 1, icon: "🚑", termino: "Accidente de Trabajo (AT)", categoria: "Normatividad", norma: "Ley 1562 de 2012, Art. 3", definicion: "Todo suceso repentino que sobrevenga por causa o con ocasión del trabajo, y que produzca en el trabajador una lesión orgánica, una perturbación funcional o psiquiátrica, una invalidez o la muerte.", ejemplo: "Un desarrollador de TolimaSoft tropieza con cables Ethernet sueltos en el pasillo hacia la sala de juntas y sufre un esguince de tobillo." },
+                { id: 2, icon: "⚠️", termino: "Acto Subestándar", categoria: "Riesgos TI", norma: "NTC 3701 / Res. 1401 de 2007", definicion: "Comportamiento o acción humana que omite o viola un procedimiento de trabajo seguro aceptado, aumentando la probabilidad de accidente.", ejemplo: "Un técnico de soporte se sube a una silla giratoria con ruedas para reiniciar un switch en un rack elevado en vez de usar una escalera dieléctrica." },
+                { id: 3, icon: "🔌", termino: "Condición Insegura", categoria: "Riesgos TI", norma: "NTC 3701 / Res. 1401 de 2007", definicion: "Circunstancia física o locativa presente en el ambiente laboral que puede originar un incidente o accidente.", ejemplo: "Una multitoma eléctrica sobrecargada con cables expuestos ubicada debajo de un escritorio en la oficina de desarrollo." },
+                { id: 4, icon: "📊", termino: "ATEL", categoria: "Normatividad", norma: "Sistema General de Riesgos Laborales", definicion: "Sigla técnica que agrupa los Accidentes de Trabajo y las Enfermedades Laborales regulados dentro del Sistema General de Riesgos Laborales en Colombia.", ejemplo: "El coordinador SST registra mensualmente los indicadores de ausentismo por ATEL de los 32 colaboradores de TolimaSoft." },
+                { id: 5, icon: "🔋", termino: "Peligro", categoria: "Riesgos TI", norma: "Decreto 1072 de 2015, Art. 2.2.4.6.2", definicion: "Fuente, situación o acto con potencial de causar daño en la salud de los trabajadores, en los equipos o en las instalaciones.", ejemplo: "Una batería de iones de litio visiblemente inflamada dentro de un portátil corporativo en el laboratorio de soporte." },
+                { id: 6, icon: "🎯", termino: "Riesgo", categoria: "Riesgos TI", norma: "Decreto 1072 de 2015 / GTC 45", definicion: "Combinación de la probabilidad de que ocurra una o más exposiciones o eventos peligrosos y la severidad del daño que puede causar.", ejemplo: "Alta probabilidad de quemadura y gases tóxicos si un técnico perfora con destornillador metálico una batería hinchada." },
+                { id: 7, icon: "🤝", termino: "COPASST", categoria: "Normatividad", norma: "Res. 2013 de 1986 / Decreto 1072 de 2015", definicion: "Comité Paritario de Seguridad y Salud en el Trabajo; organismo de promoción y vigilancia de las normas de SST con representación igualitaria del empleador y trabajadores.", ejemplo: "En TolimaSoft (32 empleados), el COPASST se reúne mensualmente para auditar condiciones ergonómicas y eléctricas." },
+                { id: 8, icon: "🕊️", termino: "Comité de Convivencia Laboral (CCL)", categoria: "Normatividad", norma: "Ley 1010 de 2006 / Res. 3461 de 2025", definicion: "Instancia preventiva, orientadora y conciliadora encargada de tramitar de forma confidencial las quejas por presunto acoso laboral y riesgos psicosociales.", ejemplo: "Canal reservado donde un programador solicita mediación frente a sobrecarga injustificada o trato hostil en dailys." },
+                { id: 9, icon: "👁️", termino: "Síndrome Visual Informático (SVI)", categoria: "Riesgos TI", norma: "Guías de Ergonomía Visual TI", definicion: "Conjunto de síntomas oculares y visuales (ardor, sequedad, visión borrosa, cefalea) derivados del uso prolongado de pantallas digitales.", ejemplo: "Desarrollador Frontend que presenta ardor ocular tras 6 horas seguidas codificando sin aplicar descansos visuales (regla 20-20-20)." },
+                { id: 10, icon: "🖐️", termino: "Síndrome del Túnel Carpiano", categoria: "Riesgos TI", norma: "Decreto 1477 de 2014 (Grupo XII)", definicion: "Neuropatía por compresión del nervio mediano a nivel de la muñeca asociada a movimientos repetitivos y posturas forzadas al digitar.", ejemplo: "Hormigueo y dolor en la mano derecha de una programadora backend que digita sin apoyamuñecas ni teclado ergonómico." },
+                { id: 11, icon: "🧠", termino: "Ergonomía Cognitiva", categoria: "Riesgos TI", norma: "ISO 9241 / Res. 2646 de 2008", definicion: "Rama de la ergonomía que estudia los procesos mentales (percepción, memoria, atención, carga mental y fatiga) en la interacción con software.", ejemplo: "Agotamiento mental de un ingeniero DevOps durante un despliegue crítico nocturno en producción con múltiples alertas." },
+                { id: 12, icon: "💭", termino: "Riesgo Psicosocial", categoria: "Riesgos TI", norma: "Res. 2646 de 2008 / Res. 2764 de 2022", definicion: "Condiciones intralaborales, extralaborales e individuales que pueden afectar la salud mental y física del trabajador, generando estrés o burnout.", ejemplo: "Plazos de entrega irreales en sprints consecutivos y falta de respeto a la desconexión laboral en desarrolladores remotos." },
+                { id: 13, icon: "🧘", termino: "Pausa Activa", categoria: "Prevención y Control", norma: "Ley 1355 de 2009 / Bienestar SST", definicion: "Breve descanso durante la jornada laboral (5 a 10 minutos) destinado a realizar ejercicios de movilidad articular, estiramiento muscular y descanso visual.", ejemplo: "Temporizador automático en los equipos de TolimaSoft que recuerda estirar manos, cuello, espalda y vista cada 2 horas." },
+                { id: 14, icon: "📋", termino: "Matriz de Peligros (IPER / GTC 45)", categoria: "Normatividad", norma: "GTC 45 (ICONTEC) / Decreto 1072 de 2015", definicion: "Herramienta sistemática para identificar peligros (7 clasificaciones), evaluar y valorar los riesgos y definir medidas de control prioritarias.", ejemplo: "Matriz digital donde TolimaSoft valora el riesgo biomecánico en estaciones de cómputo y el eléctrico en racks." },
+                { id: 15, icon: "🪜", termino: "Jerarquía de Controles", categoria: "Prevención y Control", norma: "Decreto 1072 de 2015, Art. 2.2.4.6.24", definicion: "Orden prioritario de intervención de riesgos: Eliminación, Sustitución, Controles de Ingeniería, Controles Administrativos y EPP.", ejemplo: "Instalar canaletas certificadas y tomas reguladas (control de ingeniería) para suprimir cables sueltos en los pasillos." },
+                { id: 16, icon: "🔒", termino: "Bloqueo y Etiquetado (LOTO)", categoria: "Prevención y Control", norma: "RETIE / Seguridad Eléctrica", definicion: "Procedimiento de seguridad (Lockout/Tagout) para desconectar, bloquear físicamente y señalizar fuentes de energía peligrosas antes de intervenir equipos.", ejemplo: "Desenergizar y etiquetar una UPS industrial en la sala de servidores antes de reemplazar sus ventiladores o baterías." },
+                { id: 17, icon: "🚨", termino: "Plan de Emergencias", categoria: "Prevención y Control", norma: "Decreto 1072 de 2015, Art. 2.2.4.6.25", definicion: "Conjunto de procedimientos y acciones preventivas y operativas para proteger a las personas y activos ante sismos, incendios o fallas eléctricas.", ejemplo: "Protocolo de evacuación de TolimaSoft en Ibagué hacia el punto de encuentro externo con roles definidos para brigadistas." },
+                { id: 18, icon: "⚡", termino: "Incidente de Trabajo", categoria: "Normatividad", norma: "Resolución 1401 de 2007, Art. 3", definicion: "Suceso acaecido en el curso del trabajo que tuvo el potencial de ser un accidente, en el que hubo personas involucradas sin sufrir lesiones ni daños.", ejemplo: "Un monitor mal asegurado en un brazo articulado se desliza sin llegar a caer ni golpear al analista de datos." },
+                { id: 19, icon: "🩺", termino: "Enfermedad Laboral (EL)", categoria: "Normatividad", norma: "Ley 1562 de 2012, Art. 4 / Dec. 1477/2014", definicion: "Patología contraída como resultado de la exposición a factores de riesgo inherentes a la actividad laboral o del medio en que se trabaja.", ejemplo: "Lumbalgia crónica o tendinitis calificada por la ARL tras exposición prolongada a posturas forzadas frente al computador." },
+                { id: 20, icon: "🔄", termino: "SG-SST", categoria: "Normatividad", norma: "Decreto 1072 de 2015 / Res. 0312 de 2019", definicion: "Sistema de Gestión de la Seguridad y Salud en el Trabajo; proceso lógico por etapas basado en la mejora continua (ciclo PHVA).", ejemplo: "TolimaSoft ejecuta los 21 estándares mínimos del SG-SST correspondientes a empresas de 11 a 50 trabajadores." },
+                { id: 21, icon: "🏥", termino: "ARL", categoria: "Normatividad", norma: "Ley 1562 de 2012", definicion: "Administradora de Riesgos Laborales; entidad aseguradora encargada de la afiliación, prevención y cobertura de prestaciones asistenciales y económicas por ATEL.", ejemplo: "TolimaSoft afilia a sus 32 trabajadores a la ARL desde el día previo al inicio de sus contratos laborales." },
+                { id: 22, icon: "🥽", termino: "EPP (Elementos de Protección Personal)", categoria: "Prevención y Control", norma: "Ley 9 de 1979 / Decreto 1072 de 2015", definicion: "Dispositivos o prendas diseñadas para proteger al trabajador contra riesgos específicos cuando los controles de ingeniería no son suficientes.", ejemplo: "Uso de gafas de seguridad, guantes anticorte y manilla antiestática al realizar ponchado de cableado UTP." },
+                { id: 23, icon: "♻️", termino: "RAEE", categoria: "Prevención y Control", norma: "Ley 1672 de 2013", definicion: "Residuos de Aparatos Eléctricos y Electrónicos (computadores, baterías, tarjetas, monitores) que requieren almacenamiento seguro y disposición diferenciada.", ejemplo: "Acopio temporal en contenedor señalizado de fuentes de poder quemadas y baterías UPS obsoletas en TolimaSoft." },
+                { id: 24, icon: "🌩️", termino: "Riesgo Eléctrico", categoria: "Riesgos TI", norma: "GTC 45 / RETIE", definicion: "Posibilidad de circulación de corriente eléctrica a través del cuerpo humano o generación de arcos eléctricos por contacto directo o indirecto.", ejemplo: "Manipulación de cables de alimentación de servidores con manos húmedas o regletas deterioradas bajo el escritorio." },
+                { id: 25, icon: "🪑", termino: "Riesgo Biomecánico", categoria: "Riesgos TI", norma: "GTC 45 (ICONTEC)", definicion: "Probabilidad de sufrir trastornos osteomusculares por posturas prolongadas, forzadas, movimientos repetitivos o manipulación manual de cargas.", ejemplo: "Levantar manualmente una UPS rackeable de 28 kg desde el piso sin ayuda mecánica ni apoyo de un compañero." },
+                { id: 26, icon: "🏠", termino: "Teletrabajo / Trabajo en Casa", categoria: "Normatividad", norma: "Ley 1221 de 2008 / Ley 2088 de 2021", definicion: "Modalidades laborales que permiten desempeñar funciones fuera de las instalaciones del empleador apoyadas en TIC, manteniendo cobertura ARL.", ejemplo: "Los 12 desarrolladores híbridos de TolimaSoft cuentan con reporte de dirección de teletrabajo ante la ARL." },
+                { id: 27, icon: "✅", termino: "Acto Seguro", categoria: "Prevención y Control", norma: "Cultura Preventiva SG-SST", definicion: "Ejecución de una tarea siguiendo estrictamente los procedimientos establecidos, usando herramientas certificadas y protegiendo la integridad.", ejemplo: "Utilizar una peladora de cable UTP certificada y gafas de protección al instalar nuevos puntos de red." },
+                { id: 28, icon: "📈", termino: "Vigilancia Epidemiológica", categoria: "Prevención y Control", norma: "Decreto 1072 de 2015", definicion: "Recolección, análisis e interpretación sistemática de datos de salud laboral para detectar precozmente enfermedades y aplicar medidas preventivas.", ejemplo: "Seguimiento periódico mediante exámenes ocupacionales de optometría y osteomuscular al equipo de desarrollo." },
+                { id: 29, icon: "🧯", termino: "Brigada de Emergencia", categoria: "Prevención y Control", norma: "Decreto 1072 de 2015 / Res. 0256 de 2014", definicion: "Grupo de trabajadores voluntarios, capacitados y entrenados para prevenir y controlar emergencias (primeros auxilios, evacuación e incendios).", ejemplo: "Brigadistas de TolimaSoft entrenados en el uso de extintores de CO2 para conatos eléctricos en la sala de racks." },
+                { id: 30, icon: "🪧", termino: "Señalética NTC 1461", categoria: "Prevención y Control", norma: "NTC 1461 (ICONTEC)", definicion: "Sistema normalizado de colores, formas geométricas y símbolos que advierten peligros, obligan el uso de EPP o indican rutas de evacuación.", ejemplo: "Señal amarilla de advertencia eléctrica en el cuarto de servidores y señal verde fotoluminiscente hacia la salida." }
+            ];
+
+            const glossaryGrid = document.getElementById("glossaryGrid");
+            const glossaryCounterBadge = document.getElementById("glossaryCounterBadge");
+            const catFilterBtns = document.querySelectorAll(".cat-filter-btn");
+            let currentCategory = "todos";
+            let currentGlobalQuery = "";
+
+            function getCategoryPastelStyle(cat) {
+                if (cat === "Normatividad") return "bg-blue-100 text-blue-800";
+                if (cat === "Riesgos TI") return "bg-amber-100 text-amber-800";
+                return "bg-emerald-100 text-emerald-800";
+            }
+
+            function filterGlossaryItems(queryText = currentGlobalQuery, category = currentCategory) {
+                const q = normalizeText(queryText);
+                return glosarioData.filter(item => {
+                    const matchCat = category === "todos" || item.categoria === category;
+                    const matchText = !q ||
+                        normalizeText(item.termino).includes(q) ||
+                        normalizeText(item.definicion).includes(q) ||
+                        normalizeText(item.ejemplo).includes(q) ||
+                        normalizeText(item.norma).includes(q);
+                    return matchCat && matchText;
+                });
+            }
+
+            function renderGlossary() {
+                const filtered = filterGlossaryItems();
+                glossaryCounterBadge.textContent = `Mostrando ${filtered.length} de ${glosarioData.length} términos`;
+
+                if (filtered.length === 0) {
+                    glossaryGrid.innerHTML = `
+                        <div class="col-span-full ml-card p-10 text-center">
+                            <p class="text-lg font-bold text-slate-800">No encontramos términos que coincidan con "${currentGlobalQuery}"</p>
+                            <p class="text-sm text-slate-500 mt-1">Intenta con otra palabra clave o limpia el filtro superior.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                glossaryGrid.innerHTML = filtered.map(item => `
+                    <article
+                        data-term-id="${item.id}"
+                        tabindex="0"
+                        role="button"
+                        aria-label="Ver detalle de ${item.termino}"
+                        class="term-product-card ml-card ml-card-hover p-4 flex flex-col justify-between cursor-pointer group focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    >
+                        <div>
+                            <!-- Cabecera estilo producto e-commerce -->
+                            <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-100">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-9 h-9 rounded-lg bg-slate-100 group-hover:bg-blue-50 flex items-center justify-center text-lg transition-colors">
+                                        ${item.icon}
+                                    </span>
+                                    <span class="text-xs font-extrabold text-slate-400">#${String(item.id).padStart(2, "0")}</span>
+                                </div>
+                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${getCategoryPastelStyle(item.categoria)}">
+                                    ${item.categoria}
+                                </span>
+                            </div>
+
+                            <!-- Etiqueta verde estilo "Envío gratis / Cumplimiento" -->
+                            <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 mb-1.5">
+                                APLICADO A TI
+                            </span>
+
+                            <h3 class="font-bold text-slate-900 text-base group-hover:text-blue-600 transition-colors leading-snug mb-2">
+                                ${item.termino}
+                            </h3>
+
+                            <p class="text-xs text-slate-600 leading-relaxed line-clamp-3 mb-3">
+                                ${item.definicion}
+                            </p>
+                        </div>
+
+                        <div>
+                            <div class="bg-slate-50 group-hover:bg-blue-50/50 rounded-lg p-2.5 border border-slate-100 transition-colors">
+                                <span class="block text-[10px] font-bold uppercase text-emerald-700 mb-0.5">Ejemplo TolimaSoft:</span>
+                                <p class="text-[11px] text-slate-700 line-clamp-2">${item.ejemplo}</p>
+                            </div>
+                            <div class="mt-2.5 flex items-center justify-between text-[11px]">
+                                <span class="text-slate-400 font-medium truncate max-w-[165px]">${item.norma}</span>
+                                <span class="font-bold text-blue-600 group-hover:translate-x-0.5 transition-transform">Ver detalle →</span>
+                            </div>
+                        </div>
+                    </article>
+                `).join("");
+            }
+
+            // Delegación de eventos para clic y teclado en tarjetas del glosario
+            glossaryGrid.addEventListener("click", (e) => {
+                const card = e.target.closest(".term-product-card");
+                if (!card) return;
+                openTermModal(Number(card.dataset.termId), card);
+            });
+
+            glossaryGrid.addEventListener("keydown", (e) => {
+                if (e.key !== "Enter" && e.key !== " ") return;
+                const card = e.target.closest(".term-product-card");
+                if (!card) return;
+                e.preventDefault();
+                openTermModal(Number(card.dataset.termId), card);
+            });
+
+            catFilterBtns.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    catFilterBtns.forEach(b => {
+                        b.classList.remove("active", "bg-blue-600", "text-white", "font-bold");
+                        b.classList.add("bg-white", "text-slate-700", "font-semibold", "border", "border-slate-200");
+                    });
+                    btn.classList.add("active", "bg-blue-600", "text-white", "font-bold");
+                    btn.classList.remove("bg-white", "text-slate-700", "font-semibold", "border", "border-slate-200");
+                    currentCategory = btn.dataset.cat;
+                    renderGlossary();
+                    updateSearchBannerText();
+                });
+            });
+
+            // ==================================================================
+            // 3. MODAL DE VISTA RÁPIDA DE TÉRMINO (ESTILO DETALLE DE PRODUCTO)
+            // ==================================================================
+            const termModal = document.getElementById("termModal");
+            const closeModalBtn = document.getElementById("closeModalBtn");
+            let activeModalTermId = 1;
+            let lastFocusedTrigger = null;
+
+            function openTermModal(id, triggerEl = null) {
+                const item = glosarioData.find(t => t.id === id);
+                if (!item) return;
+                if (triggerEl) lastFocusedTrigger = triggerEl;
+                activeModalTermId = id;
+                document.getElementById("modalTermNum").textContent = `#${String(item.id).padStart(2, "0")}`;
+                document.getElementById("modalTermCat").textContent = `${item.icon} ${item.categoria}`;
+                document.getElementById("modalTermTitle").textContent = item.termino;
+                document.getElementById("modalTermNorma").textContent = `Base normativa: ${item.norma}`;
+                document.getElementById("modalTermDef").textContent = item.definicion;
+                document.getElementById("modalTermExample").textContent = item.ejemplo;
+                termModal.classList.remove("hidden");
+                termModal.classList.add("flex");
+                document.body.classList.add("overflow-hidden");
+                closeModalBtn.focus();
+            }
+
+            function closeTermModal() {
+                termModal.classList.add("hidden");
+                termModal.classList.remove("flex");
+                document.body.classList.remove("overflow-hidden");
+                if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === "function") {
+                    lastFocusedTrigger.focus();
+                }
+            }
+
+            closeModalBtn.addEventListener("click", closeTermModal);
+            termModal.addEventListener("click", (e) => {
+                if (e.target === termModal) closeTermModal();
+            });
+
+            document.getElementById("modalPrevTerm").addEventListener("click", () => {
+                const prevId = activeModalTermId === 1 ? glosarioData.length : activeModalTermId - 1;
+                openTermModal(prevId);
+            });
+
+            document.getElementById("modalNextTerm").addEventListener("click", () => {
+                const nextId = activeModalTermId === glosarioData.length ? 1 : activeModalTermId + 1;
+                openTermModal(nextId);
+            });
+
+            // Soporte global de teclado para el modal (Escape y Flechas)
+            document.addEventListener("keydown", (e) => {
+                if (termModal.classList.contains("hidden")) return;
+                if (e.key === "Escape") closeTermModal();
+                if (e.key === "ArrowLeft") document.getElementById("modalPrevTerm").click();
+                if (e.key === "ArrowRight") document.getElementById("modalNextTerm").click();
+            });
+
+            // Copiado moderno al portapapeles con fallback seguro
+            document.getElementById("modalCopyTerm").addEventListener("click", async () => {
+                const item = glosarioData.find(t => t.id === activeModalTermId);
+                if (!item) return;
+                const textToCopy = `${item.id}. ${item.termino} (${item.norma}): ${item.definicion} | Ejemplo TolimaSoft: ${item.ejemplo}`;
+                try {
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        await navigator.clipboard.writeText(textToCopy);
+                    } else {
+                        const tempInput = document.createElement("textarea");
+                        tempInput.value = textToCopy;
+                        document.body.appendChild(tempInput);
+                        tempInput.select();
+                        document.execCommand("copy");
+                        tempInput.remove();
+                    }
+                    showToast(`Término "${item.termino}" copiado al portapapeles`);
+                } catch {
+                    showToast("No se pudo copiar automáticamente");
+                }
+            });
+
+            // Descarga real de glosario.json
+            document.getElementById("downloadJsonBtn").addEventListener("click", () => {
+                const exportObject = {
+                    empresa: "TolimaSoft Soluciones TI S.A.S.",
+                    ubicacion: "Ibagué, Tolima",
+                    programa: "ADSO 228118 - Competencia 220601501",
+                    actividad: "Actividad 2 - Glosario de 30 términos de SST",
+                    terminos: glosarioData
+                };
+                const blob = new Blob([JSON.stringify(exportObject, null, 2)], { type: "application/json;charset=utf-8" });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement("a");
+                link.href = url;
+                link.download = "glosario.json";
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+                URL.revokeObjectURL(url);
+                showToast("Archivo glosario.json (30 términos) descargado");
+            });
+
+            // ==================================================================
+            // 4. PREGUNTAS Y RESPUESTAS LEGALES (20 PUNTOS - ACTIVIDAD 3)
+            // ==================================================================
+            const tallerPreguntas = [
+                {
+                    num: 1,
+                    pregunta: "Nombre y explique los componentes o subsistemas de los cuales se compone la Ley 100 de 1993.",
+                    respuesta: "La Ley 100 de 1993 estructuró el Sistema de Seguridad Social Integral en cuatro (4) subsistemas: (1) Sistema General de Pensiones (ampara vejez, invalidez y muerte); (2) Sistema General de Seguridad Social en Salud - SGSSS (garantiza acceso a servicios médicos); (3) Sistema General de Riesgos Laborales - SGRL (previene, protege y atiende accidentes de trabajo y enfermedades laborales); y (4) Servicios Sociales Complementarios (auxilios para población vulnerable).",
+                    norma: "Ley 100 de 1993"
+                },
+                {
+                    num: 2,
+                    pregunta: "¿Qué significan las siguientes siglas o acrónimos: EPS, ARL, IPS, PBS, ADRES y AFP?",
+                    respuesta: "EPS: Entidad Promotora de Salud | ARL: Administradora de Riesgos Laborales | IPS: Institución Prestadora de Servicios de Salud | PBS: Plan de Beneficios en Salud | ADRES: Administradora de los Recursos del Sistema General de Seguridad Social en Salud | AFP: Administradora de Fondos de Pensiones.",
+                    norma: "Ley 100 de 1993 / Ley 1753 de 2015"
+                },
+                {
+                    num: 3,
+                    pregunta: "La Ley 1438 de 2011 complementó el Sistema General de Seguridad Social en Salud y planteó la modificación de los dos regímenes existentes; nómbrelos y explíquelos.",
+                    respuesta: "Regula el Régimen Contributivo (para personas con capacidad de pago vinculadas mediante contrato laboral, como los 32 trabajadores de TolimaSoft, e independientes) y el Régimen Subsidiado (población sin capacidad de pago financiada con recursos fiscales). La Ley 1438 de 2011 ordenó la unificación del Plan de Beneficios para igualar el acceso a servicios en ambos regímenes y fortaleció la Atención Primaria en Salud.",
+                    norma: "Ley 1438 de 2011"
+                },
+                {
+                    num: 4,
+                    pregunta: "¿Qué reglamenta la Resolución 2013 de 1986?",
+                    respuesta: "Reglamenta la organización y funcionamiento de los Comités de Medicina, Higiene y Seguridad Industrial en los lugares de trabajo (denominados actualmente COPASST), exigiendo su conformación en empresas con 10 o más trabajadores.",
+                    norma: "Resolución 2013 de 1986"
+                },
+                {
+                    num: 5,
+                    pregunta: "¿Qué es el Comité Paritario de Seguridad y Salud en el Trabajo (COPASST)?",
+                    respuesta: "Es un organismo bipartito interno de promoción, vigilancia y control de las normas y reglamentos del SG-SST dentro de la empresa, integrado por igual número de representantes del empleador y de los trabajadores.",
+                    norma: "Resolución 2013 de 1986 / Decreto 1072 de 2015"
+                },
+                {
+                    num: 6,
+                    pregunta: "¿Cómo debe estar compuesto el Comité Paritario de Seguridad y Salud en el Trabajo en una empresa?",
+                    respuesta: "Depende del número de trabajadores: menos de 10 trabajadores designan Vigía SST; de 10 a 49 trabajadores eligen 1 representante por cada parte (con suplentes); de 50 a 499 son 2 por cada parte; de 500 a 999 son 3; y de 1.000 o más son 4 por cada parte. En TolimaSoft (32 trabajadores), se conforma con 1 representante principal y 1 suplente por el empleador, y 1 principal y 1 suplente por los trabajadores.",
+                    norma: "Resolución 2013 de 1986, Art. 2"
+                },
+                {
+                    num: 7,
+                    pregunta: "¿Cada cuánto se debe reunir el Comité Paritario de Seguridad y Salud en el Trabajo y en qué lugar?",
+                    respuesta: "Debe reunirse ordinariamente por lo menos una (1) vez al mes dentro de las instalaciones de la empresa (en la sede de TolimaSoft en Ibagué o mediante sala virtual para personal híbrido) y durante el horario laboral. Ante un accidente grave o riesgo inminente debe reunirse de forma extraordinaria dentro de los 5 días siguientes.",
+                    norma: "Resolución 2013 de 1986, Art. 7"
+                },
+                {
+                    num: 8,
+                    pregunta: "En el COPASST, ¿quién nombra los representantes del empleador? ¿Quién nombra los representantes de los trabajadores?",
+                    respuesta: "El empleador nombra directamente a sus representantes (y designa entre ellos al Presidente del Comité), mientras que los trabajadores eligen a sus representantes mediante votación libre y secreta. El Secretario es elegido por el Comité en pleno.",
+                    norma: "Resolución 2013 de 1986, Arts. 5 y 9"
+                },
+                {
+                    num: 9,
+                    pregunta: "¿Cuál es el objeto del Decreto 1477 de 2014?",
+                    respuesta: "Expedir la Tabla de Enfermedades Laborales vigente en Colombia, estableciendo la relación de causalidad entre los agentes de riesgo ocupacional (como movimientos repetitivos en teclado o fatiga visual en TI) y las patologías diagnosticadas.",
+                    norma: "Decreto 1477 de 2014"
+                },
+                {
+                    num: 10,
+                    pregunta: "¿Qué reglamenta la Resolución 3461 de 2025?",
+                    respuesta: "Reglamenta la conformación, funcionamiento, reserva confidencial y trámite preventivo del Comité de Convivencia Laboral (CCL) en entidades públicas y empresas privadas frente al acoso laboral y los factores de riesgo psicosocial.",
+                    norma: "Resolución 3461 de 2025 (MinTrabajo)"
+                },
+                {
+                    num: 11,
+                    pregunta: "Nombre y explique las modalidades de acoso laboral que se expresan en la Ley 1010 de 2006.",
+                    respuesta: "Son seis modalidades: (1) Maltrato laboral (violencia física o verbal injuriosa); (2) Persecución laboral (carga excesiva o cambios arbitrarios para inducir renuncia); (3) Discriminación laboral (trato diferenciado por raza, género, origen, credo o condición); (4) Entorpecimiento laboral (obstaculizar la labor u ocultar información/código); (5) Inequidad laboral (asignación de funciones a menosprecio); y (6) Desprotección laboral (órdenes sin requisitos mínimos de seguridad).",
+                    norma: "Ley 1010 de 2006, Art. 2"
+                },
+                {
+                    num: 12,
+                    pregunta: "De acuerdo con la Resolución 1401 de 2007 y la Ley 1562 de 2012, defina incidente, accidente de trabajo y enfermedad laboral.",
+                    respuesta: "Incidente de trabajo (Res. 1401/2007): suceso acaecido en el curso del trabajo que tuvo potencial de ser accidente, sin causar lesiones ni daños. Accidente de trabajo (Ley 1562/2012): suceso repentino por causa o con ocasión del trabajo que produce lesión orgánica, perturbación funcional o psiquiátrica, invalidez o muerte. Enfermedad laboral (Ley 1562/2012): patología contraída como resultado de la exposición a factores de riesgo inherentes a la actividad laboral.",
+                    norma: "Resolución 1401 de 2007 / Ley 1562 de 2012"
+                },
+                {
+                    num: 13,
+                    pregunta: "¿Quiénes deben estar afiliados al Sistema General de Riesgos Laborales?",
+                    respuesta: "De forma obligatoria: trabajadores dependientes nacionales o extranjeros con contrato laboral, servidores públicos, cooperativas de trabajo asociado, jubilados reincorporados, estudiantes en práctica o entrenamiento que generen riesgo (como aprendices SENA), contratistas con contrato superior a 1 mes y trabajadores independientes en actividades de alto riesgo (IV y V).",
+                    norma: "Ley 1562 de 2012, Art. 2"
+                },
+                {
+                    num: 14,
+                    pregunta: "Según la normatividad, ¿cuándo se considera accidente de trabajo? (Incluya su aplicación en trabajo en casa o teletrabajo).",
+                    respuesta: "Todo suceso repentino que ocurra por causa o con ocasión del trabajo, durante la ejecución de órdenes del empleador (aún fuera del lugar y horas de trabajo), durante el traslado cuando el transporte lo suministra el empleador, en función sindical o en actividades recreativas/culturales en representación de la empresa. En teletrabajo o trabajo en casa aplica igualmente si el evento ocurre en jornada laboral y ejecutando funciones asignadas (con domicilio reportado previamente ante la ARL).",
+                    norma: "Ley 1562 de 2012, Art. 3 / Ley 1221 de 2008 / Ley 2088 de 2021"
+                },
+                {
+                    num: 15,
+                    pregunta: "Nombre las prestaciones asistenciales a las que tiene derecho un trabajador que sufre un accidente de trabajo o una enfermedad laboral.",
+                    respuesta: "Asistencia médica, quirúrgica, terapéutica y farmacéutica; servicios de hospitalización; servicio odontológico; suministro de medicamentos; servicios auxiliares de diagnóstico y tratamiento; prótesis y órtesis (reparación y reposición); rehabilitación física y profesional; y gastos de traslado necesarios.",
+                    norma: "Decreto Ley 1295 de 1994, Art. 5 / Ley 1562 de 2012"
+                },
+                {
+                    num: 16,
+                    pregunta: "Nombre y explique las prestaciones económicas a las que tiene derecho un trabajador que sufre un accidente de trabajo o una enfermedad laboral.",
+                    respuesta: "(1) Subsidio por incapacidad temporal: pago del 100% del salario base de cotización desde el día siguiente al accidente; (2) Indemnización por incapacidad permanente parcial: pago único por pérdida de capacidad laboral entre el 5% y el 49,9%; (3) Pensión de invalidez: renta mensual por pérdida de capacidad laboral igual o superior al 50%; (4) Pensión de sobrevivientes para beneficiarios legales en caso de muerte; y (5) Auxilio funerario.",
+                    norma: "Ley 776 de 2002 / Ley 1562 de 2012"
+                },
+                {
+                    num: 17,
+                    pregunta: "¿Cuál es el objeto de la Resolución 1401 de 2007?",
+                    respuesta: "Establecer obligaciones y requisitos mínimos para realizar la investigación de incidentes y accidentes de trabajo, con el fin de identificar las causas, hechos y situaciones que los han generado e implementar medidas correctivas para evitar su repetición.",
+                    norma: "Resolución 1401 de 2007, Art. 1"
+                },
+                {
+                    num: 18,
+                    pregunta: "Realice un resumen del artículo 6 al artículo 10 de la Resolución 1401 de 2007.",
+                    respuesta: "Art. 6 (Metodología): el aportante puede usar la metodología que mejor se ajuste (ej. 5 Porqués o Ishikawa) diferenciando causas inmediatas y básicas. Art. 7 (Equipo investigador): integrado mínimo por jefe inmediato, un representante del COPASST y el encargado del SG-SST (si es grave o mortal requiere profesional con licencia SST). Art. 8 (Trabajadores en misión/contratistas): investigación conjunta entre empresa usuaria y contratante. Art. 9 (Contenido del informe): relato completo de hechos, causas y compromisos. Art. 10 (Descripción del accidente): detalle claro y objetivo del suceso en el informe.",
+                    norma: "Resolución 1401 de 2007, Arts. 6 al 10"
+                },
+                {
+                    num: 19,
+                    pregunta: "¿Cuál es el objeto de la Resolución 0312 de 2019?",
+                    respuesta: "Definir los Estándares Mínimos del Sistema de Gestión de la Seguridad y Salud en el Trabajo (SG-SST) aplicables a todos los empleadores y contratantes en Colombia, graduando las exigencias según el tamaño de la empresa y su clase de riesgo.",
+                    norma: "Resolución 0312 de 2019, Art. 1"
+                },
+                {
+                    num: 20,
+                    pregunta: "¿Cuáles son los estándares mínimos que debe cumplir una empresa de acuerdo con los artículos 3, 4, 9, 10, 16 y 17 de la Resolución 0312 de 2019? (Indique cuál grupo aplica a su empresa ficticia base según el número de trabajadores).",
+                    respuesta: "Artículos 3 y 4: empresas de 10 o menos trabajadores con Riesgo I, II o III cumplen 7 estándares mínimos. Artículos 9 y 10: empresas de 11 a 50 trabajadores con Riesgo I, II o III cumplen 21 estándares mínimos. Artículos 16 y 17: empresas de más de 50 trabajadores (cualquier riesgo) o de 50 o menos con Riesgo IV o V cumplen 60 estándares mínimos. APLICACIÓN A TOLIMASOFT SOLUCIONES TI S.A.S.: Al contar con 32 trabajadores clasificados en Riesgo I y II, le aplica el Artículo 9 de la Resolución 0312 de 2019, debiendo cumplir 21 Estándares Mínimos.",
+                    norma: "Resolución 0312 de 2019, Arts. 3, 4, 9, 10, 16 y 17"
+                }
+            ];
+
+            const faqContainer = document.getElementById("faqContainer");
+            const faqCounterText = document.getElementById("faqCounterText");
+            const faqSearchInput = document.getElementById("faqSearchInput");
+
+            function filterFaqItems(queryText = "") {
+                const q = normalizeText(queryText);
+                return tallerPreguntas.filter(item =>
+                    !q ||
+                    normalizeText(item.pregunta).includes(q) ||
+                    normalizeText(item.respuesta).includes(q) ||
+                    normalizeText(item.norma).includes(q)
+                );
+            }
+
+            function renderFaqs(localQuery = "") {
+                const rawQuery = (localQuery || currentGlobalQuery).trim();
+                const filtered = filterFaqItems(rawQuery);
+                const expandMatches = rawQuery.length > 0;
+
+                faqCounterText.textContent = `Mostrando ${filtered.length} de ${tallerPreguntas.length} preguntas`;
+
+                if (filtered.length === 0) {
+                    faqContainer.innerHTML = `
+                        <div class="py-10 text-center">
+                            <p class="font-bold text-slate-800">No se encontraron preguntas con "${rawQuery}"</p>
+                            <p class="text-xs text-slate-500 mt-1">Haz clic en "Ver todas (20)" para restaurar el listado completo.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                faqContainer.innerHTML = filtered.map((item, idx) => {
+                    const isOpen = expandMatches || idx < 2;
+                    return `
+                        <div class="faq-ml-item py-4 first:pt-1 last:pb-1">
+                            <!-- Pregunta estilo usuario Mercado Libre -->
+                            <button type="button" class="faq-toggle-btn w-full text-left flex items-start justify-between gap-3 group cursor-pointer" aria-expanded="${isOpen ? "true" : "false"}">
+                                <div class="flex items-start gap-2.5">
+                                    <span class="w-6 h-6 rounded-full bg-blue-100 text-blue-700 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                                        ${item.num}
+                                    </span>
+                                    <span class="font-semibold text-sm sm:text-base text-slate-900 group-hover:text-blue-700 transition-colors">
+                                        ${item.pregunta}
+                                    </span>
+                                </div>
+                                <span class="faq-chevron text-slate-400 group-hover:text-blue-600 text-xs font-bold shrink-0 mt-1 transition-transform ${isOpen ? "rotate-180" : ""}">
+                                    ▼
+                                </span>
+                            </button>
+
+                            <!-- Respuesta indentada con línea guía vertical estilo vendedor Mercado Libre -->
+                            <div class="faq-answer-box ${isOpen ? "" : "hidden"} mt-2.5 ml-3 pl-4 border-l-2 border-slate-200">
+                                <p class="text-sm text-slate-600 leading-relaxed">
+                                    ${item.respuesta}
+                                </p>
+                                <div class="mt-2 inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded border border-emerald-200/70">
+                                    <span>⚖️</span>
+                                    <span>${item.norma}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+            }
+
+            // Delegación de eventos para acordeón de preguntas
+            faqContainer.addEventListener("click", (e) => {
+                const btn = e.target.closest(".faq-toggle-btn");
+                if (!btn) return;
+                const answerBox = btn.nextElementSibling;
+                const chevron = btn.querySelector(".faq-chevron");
+                const isHidden = answerBox.classList.toggle("hidden");
+                btn.setAttribute("aria-expanded", String(!isHidden));
+                chevron.classList.toggle("rotate-180", !isHidden);
+            });
+
+            faqSearchInput.addEventListener("input", (e) => {
+                renderFaqs(e.target.value);
+            });
+
+            document.getElementById("faqClearBtn").addEventListener("click", () => {
+                resetAllFilters();
+            });
+
+            document.getElementById("expandAllFaqBtn").addEventListener("click", () => {
+                document.querySelectorAll(".faq-answer-box").forEach(box => box.classList.remove("hidden"));
+                document.querySelectorAll(".faq-chevron").forEach(ch => ch.classList.add("rotate-180"));
+                document.querySelectorAll(".faq-toggle-btn").forEach(btn => btn.setAttribute("aria-expanded", "true"));
+            });
+
+            document.getElementById("collapseAllFaqBtn").addEventListener("click", () => {
+                document.querySelectorAll(".faq-answer-box").forEach(box => box.classList.add("hidden"));
+                document.querySelectorAll(".faq-chevron").forEach(ch => ch.classList.remove("rotate-180"));
+                document.querySelectorAll(".faq-toggle-btn").forEach(btn => btn.setAttribute("aria-expanded", "false"));
+            });
+
+            // ==================================================================
+            // 5. BUSCADOR GLOBAL ESTILO MERCADO LIBRE + NAVEGACIÓN POR PESTAÑAS
+            // ==================================================================
+            const globalSearchForm = document.getElementById("globalSearchForm");
+            const globalSearchInput = document.getElementById("globalSearchInput");
+            const clearGlobalSearch = document.getElementById("clearGlobalSearch");
+            const searchStatusBanner = document.getElementById("searchStatusBanner");
+            const searchStatusText = document.getElementById("searchStatusText");
+
+            function updateSearchBannerText() {
+                if (currentGlobalQuery.length > 0) {
+                    const termsCount = filterGlossaryItems(currentGlobalQuery, currentCategory).length;
+                    const faqsCount = filterFaqItems(currentGlobalQuery).length;
+                    searchStatusText.textContent = `Resultados para "${currentGlobalQuery}": ${termsCount} términos en Glosario y ${faqsCount} preguntas en Taller Legal.`;
+                }
+            }
+
+            function executeGlobalSearch(queryText) {
+                currentGlobalQuery = queryText.trim();
+                faqSearchInput.value = currentGlobalQuery;
+                renderGlossary();
+                renderFaqs(currentGlobalQuery);
+
+                if (currentGlobalQuery.length > 0) {
+                    clearGlobalSearch.classList.remove("hidden");
+                    searchStatusBanner.classList.remove("hidden");
+                    updateSearchBannerText();
+                } else {
+                    clearGlobalSearch.classList.add("hidden");
+                    searchStatusBanner.classList.add("hidden");
+                }
+            }
+
+            globalSearchInput.addEventListener("input", (e) => {
+                executeGlobalSearch(e.target.value);
+            });
+
+            globalSearchForm.addEventListener("submit", (e) => {
+                e.preventDefault();
+                executeGlobalSearch(globalSearchInput.value);
+                const glosarioSection = document.getElementById("sec-glosario");
+                if (glosarioSection) {
+                    glosarioSection.scrollIntoView({ behavior: "smooth" });
+                }
+            });
+
+            function resetAllFilters() {
+                globalSearchInput.value = "";
+                faqSearchInput.value = "";
+                currentGlobalQuery = "";
+                clearGlobalSearch.classList.add("hidden");
+                searchStatusBanner.classList.add("hidden");
+                renderGlossary();
+                renderFaqs("");
+            }
+
+            clearGlobalSearch.addEventListener("click", resetAllFilters);
+            document.getElementById("resetSearchBannerBtn").addEventListener("click", resetAllFilters);
+
+            // Navegación suave entre secciones
+            const navPillBtns = document.querySelectorAll(".nav-pill-btn");
+            navPillBtns.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    navPillBtns.forEach(b => {
+                        b.classList.remove("active", "bg-white/85", "text-blue-700", "font-semibold", "shadow-sm");
+                        b.classList.add("text-slate-700", "font-medium");
+                    });
+                    btn.classList.add("active", "bg-white/85", "text-blue-700", "font-semibold", "shadow-sm");
+                    btn.classList.remove("text-slate-700", "font-medium");
+
+                    const target = btn.dataset.nav;
+                    if (target === "all") {
+                        window.scrollTo({ top: 0, behavior: "smooth" });
+                    } else {
+                        const sectionEl = document.getElementById(target);
+                        if (sectionEl) sectionEl.scrollIntoView({ behavior: "smooth" });
+                    }
+                });
+            });
+
+            // Toast notification helper
+            const toastEl = document.getElementById("toastNotification");
+            const toastMsg = document.getElementById("toastMessage");
+            let toastTimeout = null;
+            function showToast(message) {
+                clearTimeout(toastTimeout);
+                toastMsg.textContent = message;
+                toastEl.classList.remove("translate-y-24", "opacity-0");
+                toastTimeout = setTimeout(() => {
+                    toastEl.classList.add("translate-y-24", "opacity-0");
+                }, 3000);
+            }
+
+
+            // ==================================================================
+            // 6. ACTIVIDAD 4: TALLER DE INVESTIGACIÓN DE AT (CASO 19 + 30 CASOS)
+            // ==================================================================
+            const casosActividad4 = [
+                { num: 1, titulo: "Caída desde silla giratoria al manipular switch en rack elevado", relato: "En la sala de comunicaciones de una fábrica de software, un desarrollador se sube a una silla giratoria con ruedas para reiniciar un switch ubicado en la parte superior de un rack de pared (1,9 m) por falta de escalera dieléctrica tipo tijera; la silla se desliza, el trabajador pierde el equilibrio y cae al piso sufriendo fractura cerrada de muñeca derecha." },
+                { num: 2, titulo: "Tropiezo con cableado de red (patch cords) sin canaleta", relato: "Al desplazarse con su portátil hacia la sala de reuniones de sprint, una ingeniera QA no advierte varios cables Ethernet y una extensión eléctrica atravesados sin canaleta por el pasillo de la zona de desarrollo; se enreda con el cableado y cae hacia adelante, sufriendo contusión severa en la rodilla izquierda y esguince leve en la mano." },
+                { num: 3, titulo: "Choque eléctrico en regleta sobrecargada bajo escritorio", relato: "Al conectar dos monitores, un portátil y un cargador rápido en una multitoma deteriorada con cables expuestos ubicada debajo del escritorio donde minutos antes se derramó café, un programador backend recibe una descarga eléctrica en la mano derecha que le genera quemadura de primer grado y parestesia temporal en el brazo." },
+                { num: 4, titulo: "Resbalón por piso húmedo sin señalización saliendo del datacenter", relato: "Al salir del cuarto de servidores hacia el área de soporte técnico llevando discos de respaldo, un técnico de infraestructura pisa un tramo de piso recién trapeado que no contaba con aviso de piso húmedo; resbala bruscamente y sufre un esguince grado II en el tobillo derecho." },
+                { num: 5, titulo: "Volcamiento de gabinete de servidores sin anclar", relato: "Durante una ventana de mantenimiento nocturno, un administrador de sistemas extrae simultáneamente dos bandejas pesadas de servidores en la parte superior de un rack de 42U que no estaba anclado al piso ni a la pared; el gabinete pierde estabilidad, se vuelca hacia adelante y golpea la pierna izquierda del trabajador." },
+                { num: 6, titulo: "Corte profundo con pelacables/bisturí al ponchar cableado UTP", relato: "Mientras instala nuevos puntos de red para un equipo de desarrolladores, un auxiliar TI retira el recubrimiento de un cable UTP categoría 6A usando un bisturí con la hoja extendida hacia su cuerpo en lugar de una peladora certificada; la cuchilla resbala y le provoca una herida cortante profunda en el dedo índice izquierdo." },
+                { num: 7, titulo: "Sobreesfuerzo lumbar al levantar UPS industrial sin ayuda", relato: "Al reemplazar una UPS rackeable de más de 28 kg en el cuarto de comunicaciones, un analista de soporte la levanta manualmente desde el suelo flexionando la espalda sin ayuda mecánica ni apoyo de un compañero; siente un tirón agudo en la zona lumbar que le produce lumbalgia aguda incapacitante." },
+                { num: 8, titulo: "Golpe en cabeza por caída de cajas de monitores mal apiladas", relato: "Al intentar retirar un teclado de repuesto del nivel intermedio de una estantería sobrecargada y sin topes de seguridad en la bodega TI, dos cajas con monitores de 24 pulgadas apiladas en la parte alta se deslizan y caen sobre la cabeza y el hombro derecho del aprendiz, ocasionando trauma craneoencefálico leve." },
+                { num: 9, titulo: "Accidente de tránsito en desplazamiento a soporte presencial", relato: "Durante su jornada laboral, un desarrollador de soporte es enviado en motocicleta a las instalaciones de un cliente corporativo para desplegar un parche crítico en un servidor local; en una intersección otro vehículo invade su carril, provocando una caída con laceraciones múltiples y fractura de clavícula." },
+                { num: 10, titulo: "Salpicadura ocular con alcohol isopropílico sin rotular", relato: "Al realizar limpieza preventiva de placas electrónicas y contactos en el laboratorio de hardware usando un atomizador reenvasado sin etiqueta ni ficha de seguridad y sin gafas de protección, el técnico acciona la válvula en dirección contraria y recibe salpicadura directa en el ojo izquierdo, presentando irritación severa y visión borrosa." },
+                { num: 11, titulo: "Quemadura con bebida caliente en pasillo congestionado", relato: "Mientras un desarrollador frontend regresa a su estación de trabajo cargando una taza de café hirviendo sin tapa por un pasillo estrecho obstaculizado con cajas de equipos nuevos, choca con un compañero que salía del cuarto de pruebas sin visibilidad, sufriendo quemadura de segundo grado en el antebrazo derecho." },
+                { num: 12, titulo: "Atrapamiento de dedos en puerta pesada de acceso biométrico", relato: "Al ingresar al cuarto de servidores cargando una caja de discos SSD con ambas manos, un ingeniero DevOps intenta sostener con el pie la puerta cortafuego con brazo hidráulico descalibrado; la puerta se cierra de golpe y atrapa los dedos anular y meñique de su mano derecha." },
+                { num: 13, titulo: "Caída en escaleras cargando portátil y monitor sin pasamanos", relato: "Al trasladar su equipo de cómputo y un monitor secundario del segundo piso al laboratorio de pruebas con ambas manos ocupadas, una desarrolladora pisa el borde liso de un escalón sin cinta antideslizante ni posibilidad de sujetarse del pasamanos, rodando cuatro escalones con trauma en cadera y espalda." },
+                { num: 14, titulo: "Corte con bordes metálicos afilados dentro de chasis de servidor", relato: "Durante la ampliación de memoria RAM y discos en un servidor antiguo sin utilizar guantes anticorte ni iluminación adecuada, el técnico desliza con fuerza la mano contra una lámina metálica sin biselar del chasis interno, sufriendo una herida cortante en el dorso de la mano que requiere sutura." },
+                { num: 15, titulo: "Golpe en espinilla con torre de PC sobresaliendo bajo el escritorio", relato: "En un módulo de desarrollo con espacio reducido, una torre de cómputo y un cajón inferior quedan sobresaliendo hacia el pasillo; al levantarse rápidamente para asistir a una reunión de emergencia en producción, una analista de datos se golpea fuertemente la espinilla derecha generando hematoma y herida abierta." },
+                { num: 16, titulo: "Caída por silla ergonómica con pistón/base fracturada", relato: "Al iniciar su jornada de programación, un desarrollador se sienta en una silla ergonómica cuya estrella de soporte presentaba una fisura reportada en el chat interno pero nunca reemplazada; una de las patas cede súbitamente y el trabajador cae de espaldas sufriendo contusión en el coxis y la región cervical." },
+                { num: 17, titulo: "Quemadura térmica al manipular cautín o fuente recalentada", relato: "Durante pruebas de integración con dispositivos IoT (Arduino/ESP32) en el laboratorio de prototipado, un aprendiz apoya accidentalmente la muñeca izquierda sobre un cautín encendido que había quedado fuera de su base metálica y sin señalización de superficie caliente, sufriendo quemadura de segundo grado." },
+                { num: 18, titulo: "Lesión en dedo por ventilador industrial de rack activo", relato: "Al verificar un ruido inusual en el sistema de enfriamiento de un servidor sin aplicar bloqueo y etiquetado eléctrico (LOTO) ni apagar la unidad, el técnico introduce los dedos cerca del módulo de ventiladores de alta velocidad sin rejilla protectora, sufriendo laceración profunda en la punta del dedo medio." },
+                { num: 19, titulo: "Caída por baldosa de piso falso mal encajada en datacenter", relato: "Al inspeccionar el cableado subterráneo en la sala de servidores, un técnico deja parcialmente levantada una baldosa del piso técnico sin colocar conos de señalización; al retroceder, otro ingeniero pisa el borde inestable, hunde la pierna en el hueco de 40 cm y sufre esguince grave de rodilla." },
+                { num: 20, titulo: "Crisis respiratoria por polvo acumulado y tóner en depósito TI", relato: "Al inventariar y soplar con aire comprimido equipos obsoletos (RAEE) y cartuchos de tóner almacenados en un depósito cerrado sin ventilación y sin suministro de mascarilla N95 ni gafas, una auxiliar de soporte inhala abundante polvo fino y partículas de tóner, presentando crisis respiratoria aguda que requiere urgencias." },
+                { num: 21, titulo: "Cortocircuito y quemadura al desconectar UPS con manos húmedas", relato: "Tras una fluctuación de voltaje en la oficina, la UPS principal comienza a emitir olor a quemado; un desarrollador intenta desconectar el cable de alimentación con las manos húmedas jalando del cordón en vez de la clavija aislada, provocando un arco eléctrico que le genera quemaduras en los dedos." },
+                { num: 22, titulo: "Golpe en frente con puerta de gabinete aéreo de laboratorio", relato: "Mientras revisa el cableado inferior de su puesto de trabajo agachado bajo el escritorio, un programador se incorpora bruscamente sin notar que la puerta abatible de un gabinete aéreo de herramientas había quedado abierta; se golpea la frente sufriendo una herida abierta que requiere sutura." },
+                { num: 23, titulo: "Aplastamiento de pie al manipular baterías pesadas de UPS", relato: "Durante el cambio preventivo de baterías de plomo-ácido de un banco UPS en el cuarto eléctrico, el técnico usa calzado deportivo liviano en lugar de botas con puntera de seguridad; una batería de 14 kg se le resbala de las manos y cae sobre su pie derecho provocando fractura de falange." },
+                { num: 24, titulo: "Caída desde banco plástico al instalar punto de acceso Wi-Fi", relato: "Para reiniciar e instalar un Access Point fijado en el techo falso de la zona de desarrollo (2,6 m), un aprendiz de soporte se sube sobre un banco plástico inestable apilado sobre una caja; el banco se quiebra bajo su peso y el trabajador cae de costado, sufriendo luxación de hombro derecho." },
+                { num: 25, titulo: "Caída en escaleras domésticas durante jornada de trabajo en casa", relato: "En modalidad de trabajo en casa debidamente reportada, una desarrolladora baja apresuradamente las escaleras de su vivienda en horario laboral para recibir un equipo corporativo de pruebas y atender un incidente crítico de producción; pisa en falso en un escalón sin antideslizante y sufre fractura de radio en el brazo izquierdo." },
+                { num: 26, titulo: "Estrés térmico y desmayo en cuarto de servidores sin climatización", relato: "Al fallar el aire acondicionado de precisión del cuarto de servidores durante una migración de base de datos, un ingeniero permanece dos horas continuas dentro del espacio cerrado a más de 36 °C sin ventilación auxiliar ni hidratación; presenta mareo, golpe de calor y desmayo, golpeándose el hombro al caer." },
+                { num: 27, titulo: "Cortes por ruptura de escritorio de vidrio templado sobrecargado", relato: "Al instalar un brazo articulado con tres monitores pesados y una estación de pruebas sobre un escritorio de vidrio templado que presentaba una microfisura en el borde, el vidrio estalla súbitamente bajo la presión y los fragmentos provocan múltiples cortes en manos y antebrazos del programador." },
+                { num: 28, titulo: "Quemadura y trauma por explosión de batería hinchada de portátil", relato: "Al intentar retirar a la fuerza con un destornillador metálico una batería de iones de litio visiblemente inflamada de un portátil corporativo sin protocolo de seguridad ni gafas, la celda se perfora generando una llamarada súbita y gases tóxicos que ocasionan quemaduras en la mano y lesión ocular leve." },
+                { num: 29, titulo: "Caída al enredarse con cable de cargador en sala de juntas", relato: "Durante una demostración de sprint ante el cliente, un analista cruza rápidamente frente a la mesa de proyección donde varios cargadores de portátiles cuelgan en tensión hacia el tomacorriente de la pared; su pie queda atrapado en un cable, cae de costado contra una silla y sufre esguince cervical y contusión lumbar." },
+                { num: 30, titulo: "Lesión ocular por proyección de esquirla al cortar canaleta y bridas", relato: "Al recortar una canaleta plástica y amarrar cables de red con bridas de nailon usando un cortafrío sin portar gafas de seguridad, un fragmento rígido sale proyectado a alta velocidad e impacta directamente en el ojo derecho del técnico, causando laceración corneal que requiere atención oftalmológica de urgencias." }
+            ];
+
+            const caseSelectorDropdown = document.getElementById("caseSelectorDropdown");
+            const selectedCasePreviewBox = document.getElementById("selectedCasePreviewBox");
+
+            function renderSelectedCasePreview(caseNum) {
+                const found = casosActividad4.find(c => c.num === Number(caseNum)) || casosActividad4[18];
+                const isMyCase = found.num === 19;
+                selectedCasePreviewBox.innerHTML = `
+                    <div class="space-y-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-xs font-extrabold px-2.5 py-0.5 rounded ${isMyCase ? "bg-emerald-600 text-white" : "bg-slate-200 text-slate-800"}">
+                                Caso #${found.num} ${isMyCase ? "• SELECCIONADO PARA ESTA INVESTIGACIÓN" : "• Banco de Casos TI"}
+                            </span>
+                            <h4 class="font-bold text-slate-900 text-sm">${found.titulo}</h4>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">${found.relato}</p>
+                    </div>
+                    ${!isMyCase ? `
+                        <button type="button" id="returnToCase19Btn" class="shrink-0 px-3.5 py-2 rounded-lg text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white cursor-pointer transition-colors">
+                            Volver a mi Caso 19
+                        </button>
+                    ` : `
+                        <span class="shrink-0 text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-lg">
+                            ✔ Caso Activo en Informe
+                        </span>
+                    `}
+                `;
+                const returnBtn = document.getElementById("returnToCase19Btn");
+                if (returnBtn) {
+                    returnBtn.addEventListener("click", () => {
+                        caseSelectorDropdown.value = "19";
+                        renderSelectedCasePreview(19);
+                    });
+                }
+            }
+
+            if (caseSelectorDropdown) {
+                caseSelectorDropdown.innerHTML = casosActividad4.map(c => `
+                    <option value="${c.num}" ${c.num === 19 ? "selected" : ""}>
+                        Caso ${c.num}${c.num === 19 ? " ★ (Seleccionado)" : ""} — ${c.titulo}
+                    </option>
+                `).join("");
+
+                caseSelectorDropdown.addEventListener("change", (e) => {
+                    renderSelectedCasePreview(e.target.value);
+                });
+
+                renderSelectedCasePreview(19);
+            }
+
+            // Pestañas 5 Porqués vs Ishikawa
+            const methodTabBtns = document.querySelectorAll(".method-tab-btn");
+            const panel5Porques = document.getElementById("methodPanel5Porques");
+            const panelIshikawa = document.getElementById("methodPanelIshikawa");
+
+            methodTabBtns.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    methodTabBtns.forEach(b => {
+                        b.classList.remove("active", "bg-blue-600", "text-white", "font-bold");
+                        b.classList.add("bg-white", "text-slate-700", "font-semibold", "border", "border-slate-200");
+                    });
+                    btn.classList.add("active", "bg-blue-600", "text-white", "font-bold");
+                    btn.classList.remove("bg-white", "text-slate-700", "font-semibold", "border", "border-slate-200");
+
+                    if (btn.dataset.methodTab === "5porques") {
+                        panel5Porques.classList.remove("hidden");
+                        panel5Porques.classList.add("grid");
+                        panelIshikawa.classList.add("hidden");
+                        panelIshikawa.classList.remove("grid");
+                    } else {
+                        panelIshikawa.classList.remove("hidden");
+                        panelIshikawa.classList.add("grid");
+                        panel5Porques.classList.add("hidden");
+                        panel5Porques.classList.remove("grid");
+                    }
+                });
+            });
+
+            // Generador de Informe Markdown de la Actividad 4 (Caso 19)
+            function buildAct4MarkdownReport() {
+                return `# INFORME DE INVESTIGACIÓN DE ACCIDENTE DE TRABAJO (RESOLUCIÓN 1401 DE 2007)
+**Empresa:** TolimaSoft Soluciones TI S.A.S. (Ibagué, Tolima)
+**Programa:** SENA - Tecnólogo en Análisis y Desarrollo de Software (ADSO 228118)
+**Actividad:** Actividad 4 (RAP 02 y RAP 04)
+**Caso Seleccionado:** Caso 19 — Caída por baldosa de piso falso mal encajada en datacenter
+
+---
+
+## 1. DATOS GENERALES DEL EVENTO
+- **Código Interno:** FURAT #TS-2025-019
+- **Lugar Exacto:** Área 02 - Sala de Servidores y Racks de Comunicaciones (Riesgo II)
+- **Cargo del Trabajador Lesionado:** Ingeniero de Infraestructura y Redes
+- **Tipo de Lesión:** Esguince grave (Grado II-III) en rodilla derecha
+- **Mecanismo del Accidente:** Caída a nivel / Hundimiento de extremidad inferior en cavidad de piso técnico (40 cm)
+- **Equipo Investigador (Art. 7 Res. 1401/2007):** Jefe de Infraestructura TI, Representante del COPASST y Coordinador del SG-SST.
+
+## 2. RELATO COMPLETO Y OBJETIVO DE LOS HECHOS (ARTS. 9 Y 10 RES. 1401/2007)
+Al inspeccionar el cableado subterráneo de fibra óptica en la sala de servidores, un técnico retiró con ventosa una baldosa modular del piso técnico (60x60 cm) frente al Rack 03 y la dejó parcialmente levantada y sin conos de señalización mientras se desplazaba 4 minutos al laboratorio por una certificadora de red. Simultáneamente, otro ingeniero verificaba los indicadores LED del Rack 02; al retroceder un paso, pisó el borde inestable de la baldosa, hundiendo su pierna derecha en el hueco de 40 cm y sufriendo un esguince grave de rodilla.
+
+## 3. ANÁLISIS Y DIFERENCIACIÓN DE CAUSAS (ART. 6 RES. 1401/2007 Y NTC 3701)
+
+### 3.1 Causas Inmediatas
+- **Actos Subestándar:**
+  1. Dejar la baldosa del piso falso superpuesta e inestable al ausentarse del punto de trabajo.
+  2. Omitir la instalación de conos reflectivos o barrera perimetral antes de retirarse.
+  3. Caminar hacia atrás dentro del cuarto de servidores sin verificar visualmente la superficie de apoyo.
+- **Condiciones Subestándar:**
+  1. Baldosa de piso técnico desencajada sobre una cavidad de 40 cm de profundidad.
+  2. Ausencia de señalización preventiva (conos, cinta o baliza luminosa) en el pasillo de racks.
+  3. Espacio estrecho entre gabinetes con ejecución simultánea de tareas sin demarcación.
+
+### 3.2 Causas Básicas
+- **Factores Personales:**
+  1. Exceso de confianza al asumir que una ausencia breve no requería señalizar ni cerrar la baldosa.
+  2. Atención focalizada en los indicadores superiores del servidor y falta de comunicación verbal entre compañeros.
+- **Factores del Trabajo:**
+  1. Inexistencia de un Procedimiento de Trabajo Seguro (PTS) para apertura de piso técnico elevado.
+  2. Falta de un kit fijo de demarcación (conos, barrera retráctil y rejilla temporal) dentro del datacenter.
+  3. Deficiencia en la coordinación y supervisión de actividades simultáneas en sala de servidores.
+
+## 4. MÉTODO DE LOS 5 PORQUÉS
+1. **¿Por qué sufrió el esguince grave de rodilla?** Porque pisó una baldosa inestable y su pierna cayó en un hueco de 40 cm.
+2. **¿Por qué la baldosa estaba inestable?** Porque un técnico la dejó parcialmente levantada al ir por una herramienta.
+3. **¿Por qué el ingeniero no advirtió el peligro?** Porque retrocedió mirando el rack y no había conos ni aviso verbal.
+4. **¿Por qué no se colocaron conos?** Porque no había kit de señalización dentro del cuarto de servidores y se subestimó el riesgo.
+5. **¿Por qué no existía kit ni regla obligatoria (Causa Raíz)?** Por ausencia de un Procedimiento de Trabajo Seguro (PTS-TI-04) para apertura de piso falso, carencia de rejilla temporal de protección y falta de control de tareas simultáneas.
+
+## 5. PLAN DE ACCIÓN SEGÚN JERARQUÍA DE CONTROLES (ART. 2.2.4.6.24 DECRETO 1072 DE 2015)
+1. **Eliminación / Sustitución:** Instalar mirillas de acrílico transparente de alta resistencia en puntos críticos del piso falso y monitoreo por telemetría SNMP (Responsable: Líder Infraestructura TI | Plazo: 15 días).
+2. **Control de Ingeniería:** Implementar rejilla metálica temporal de seguridad (60x60 cm) que cubra automáticamente la cavidad al retirar una baldosa + barrera perimetral retráctil (Responsable: Gerencia y Coord. SG-SST | Plazo: 7 días).
+3. **Control Administrativo:** Expedir protocolo PTS-TI-04 "Cero Huecos Desatendidos", dotar estación fija con 4 conos LED en el datacenter y permiso de trabajo simultáneo (Responsable: Coord. SG-SST y COPASST | Plazo: 5 días).
+4. **EPP y Herramientas:** Suministrar doble ventosa certificada, calzado de seguridad dieléctrico antideslizante con soporte de tobillo y rodilleras ergonómicas (Responsable: Coord. SG-SST | Plazo: 10 días).
+`;
+            }
+
+            document.getElementById("copyAct4ReportBtn").addEventListener("click", async () => {
+                const reportText = buildAct4MarkdownReport();
+                try {
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        await navigator.clipboard.writeText(reportText);
+                    } else {
+                        const temp = document.createElement("textarea");
+                        temp.value = reportText;
+                        document.body.appendChild(temp);
+                        temp.select();
+                        document.execCommand("copy");
+                        temp.remove();
+                    }
+                    showToast("Informe del Caso 19 (Actividad 4) copiado al portapapeles");
+                } catch {
+                    showToast("No se pudo copiar el informe automáticamente");
+                }
+            });
+
+            document.getElementById("downloadAct4MdBtn").addEventListener("click", () => {
+                const blob = new Blob([buildAct4MarkdownReport()], { type: "text/markdown;charset=utf-8" });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement("a");
+                link.href = url;
+                link.download = "informe-investigacion-caso-19-act4.md";
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+                URL.revokeObjectURL(url);
+                showToast("Archivo informe-investigacion-caso-19-act4.md descargado");
+            });
+
+            // Inicializar renderizado
+            renderGlossary();
+            renderFaqs();
+        });
+    </script>
+</body>
+</html>
